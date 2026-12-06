@@ -3843,7 +3843,7 @@ function initCategoryNavigation() {
 function initMobileCategoryWheel() {
   if (document.getElementById("mobileCategoryWheel")) return;
   const sourceLinks = document.querySelectorAll(".category-nav .category-nav-group:first-child .category-nav-item");
-  if (!sourceLinks.length) return;
+  const hasHomeMarqueeNav = sourceLinks.length > 0;
 
   const getCategoryImage = (href) => {
     const queryIndex = href.indexOf("?");
@@ -3859,17 +3859,37 @@ function initMobileCategoryWheel() {
     return "images/logo.png";
   };
 
-  const items = Array.from(sourceLinks).map((link) => {
-    const href = link.getAttribute("href") || "products.html";
-    const label = link.textContent.trim();
-    return { href, label, image: getCategoryImage(href) };
-  }).filter((item) => item.label);
+  const fallbackCategories = [
+    { href: "products.html?category=mustard-oil", label: "সরিষার তেল" },
+    { href: "products.html?category=milk", label: "দেশি গরুর দুধ" },
+    { href: "products.html?category=meat", label: "মুরগি ও হাঁস" },
+    { href: "products.html?category=leaves", label: "শুকনো পাতা" },
+    { href: "products.html?category=superfoods", label: "আজওয়া খেজুর" },
+    { href: "products.html?category=fruits", label: "তাজা ফল" },
+    { href: "products.html?category=honey", label: "খাঁটি মধু" },
+    { href: "products.html?category=spices", label: "মসলা" },
+    { href: "products.html?category=khejur-gur", label: "খেজুরের গুড়" }
+  ];
+
+  const baseEntries = hasHomeMarqueeNav
+    ? Array.from(sourceLinks).map((link) => ({
+        href: link.getAttribute("href") || "products.html",
+        label: link.textContent.trim()
+      }))
+    : fallbackCategories;
+
+  const items = baseEntries
+    .filter((item) => item.label)
+    .map((item) => ({ ...item, image: getCategoryImage(item.href) }));
 
   if (!items.length) return;
 
   const wrap = document.createElement("div");
   wrap.id = "mobileCategoryWheel";
   wrap.className = "mobile-cat-wheel-wrap";
+  if (!hasHomeMarqueeNav && window.innerWidth < 992) {
+    wrap.classList.add("is-scrolled-mini");
+  }
   wrap.innerHTML = `
     <div class="mcw-backdrop" aria-hidden="true"></div>
     <button type="button" class="mcw-fab" aria-expanded="false" aria-controls="mcwDial" aria-label="পণ্য ক্যাটাগরি হুইল">
@@ -4103,7 +4123,7 @@ function initMobileCategoryWheel() {
   }, true);
 
   const syncScrollMode = () => {
-    const shouldMini = window.innerWidth < 992 && window.scrollY > 500;
+    const shouldMini = window.innerWidth < 992 && (!hasHomeMarqueeNav || window.scrollY > 500);
     const wasMini = wrap.classList.contains("is-scrolled-mini");
     if (shouldMini !== wasMini) {
       wrap.classList.toggle("is-scrolled-mini", shouldMini);
