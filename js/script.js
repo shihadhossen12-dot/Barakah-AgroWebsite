@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    BARAKAH AGRO - MASTER JAVASCRIPT (js/script.js)
    Pure Vanilla JS - Beginner Friendly, Fully Documented
    ========================================================================== */
@@ -3840,8 +3840,312 @@ function initCategoryNavigation() {
   });
 }
 
+function initMobileCategoryWheel() {
+  if (document.getElementById("mobileCategoryWheel")) return;
+  const sourceLinks = document.querySelectorAll(".category-nav .category-nav-group:first-child .category-nav-item");
+  if (!sourceLinks.length) return;
+
+  const getCategoryImage = (href) => {
+    const queryIndex = href.indexOf("?");
+    const catId = queryIndex >= 0 ? new URLSearchParams(href.slice(queryIndex + 1)).get("category") : "";
+    if (catId && Array.isArray(BARAKAH_PRODUCTS)) {
+      const productMatch = BARAKAH_PRODUCTS.find((p) => p.category === catId && p.image);
+      if (productMatch) return productMatch.image;
+    }
+    if (catId && Array.isArray(FEATURED_CATEGORIES)) {
+      const catMatch = FEATURED_CATEGORIES.find((c) => c.id === catId && c.image);
+      if (catMatch) return catMatch.image;
+    }
+    return "images/logo.png";
+  };
+
+  const items = Array.from(sourceLinks).map((link) => {
+    const href = link.getAttribute("href") || "products.html";
+    const label = link.textContent.trim();
+    return { href, label, image: getCategoryImage(href) };
+  }).filter((item) => item.label);
+
+  if (!items.length) return;
+
+  const wrap = document.createElement("div");
+  wrap.id = "mobileCategoryWheel";
+  wrap.className = "mobile-cat-wheel-wrap";
+  wrap.innerHTML = `
+    <div class="mcw-backdrop" aria-hidden="true"></div>
+    <button type="button" class="mcw-fab" aria-expanded="false" aria-controls="mcwDial" aria-label="পণ্য ক্যাটাগরি হুইল">
+      <img class="mcw-fab-thumb" src="${items[0].image}" alt="${items[0].label}" onerror="this.src='images/logo.png'">
+      <span class="mcw-fab-spin-badge" aria-hidden="true">↻</span>
+      <span class="mcw-fab-label">${items[0].label}</span>
+    </button>
+    <div id="mcwDial" class="mcw-dial" role="region" aria-label="পণ্য ক্যাটাগরি" aria-hidden="true">
+      <div class="mcw-ring"></div>
+      <div class="mcw-hub">
+        <span class="mcw-hub-title">${items[0].label}</span>
+        <a class="mcw-hub-go" href="${items[0].href}">দেখুন →</a>
+        <div class="mcw-hub-controls">
+          <button type="button" class="mcw-spin-btn" data-dir="-1" aria-label="বামে ঘোরান">↺</button>
+          <button type="button" class="mcw-close-btn" aria-label="বন্ধ করুন">×</button>
+          <button type="button" class="mcw-spin-btn" data-dir="1" aria-label="ডানে ঘোরান">↻</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+  document.body.classList.add("has-mobile-cat-wheel");
+
+  const backdrop = wrap.querySelector(".mcw-backdrop");
+  const fab = wrap.querySelector(".mcw-fab");
+  const fabThumb = wrap.querySelector(".mcw-fab-thumb");
+  const fabLabel = wrap.querySelector(".mcw-fab-label");
+  const dial = wrap.querySelector(".mcw-dial");
+  const ring = wrap.querySelector(".mcw-ring");
+  const hubTitle = wrap.querySelector(".mcw-hub-title");
+  const hubGo = wrap.querySelector(".mcw-hub-go");
+  const closeBtn = wrap.querySelector(".mcw-close-btn");
+
+  const stepDeg = 360 / items.length;
+  const nodeEls = items.map((item) => {
+    const a = document.createElement("a");
+    a.href = item.href;
+    a.className = "mcw-node";
+    a.innerHTML = `
+      <span class="mcw-node-inner">
+        <img class="mcw-node-img" src="${item.image}" alt="${item.label}" onerror="this.src='images/logo.png'">
+        <span class="mcw-node-text">${item.label}</span>
+      </span>
+    `;
+    ring.appendChild(a);
+    return a;
+  });
+
+  let angle = 0;
+  let velocity = 0;
+  let inertiaRaf = 0;
+  let previewIdx = 0;
+  let activeIndex = 0;
+
+  const normalizeAngleDiff = (deg) => ((deg % 360) + 540) % 360 - 180;
+
+  const isMobileTuckedMode = () => window.innerWidth < 992 && !wrap.classList.contains("is-scrolled-mini");
+
+  const layoutNodes = () => {
+    const fallbackSize = window.innerWidth >= 992
+      ? Math.min(440, window.innerHeight - 48)
+      : wrap.classList.contains("is-scrolled-mini")
+        ? Math.min(252, window.innerWidth - 32)
+        : Math.min(236, window.innerWidth - 88);
+    const size = dial.offsetWidth || fallbackSize;
+    const radius = Math.round(size * 0.355);
+    nodeEls.forEach((el, i) => {
+      const rad = ((stepDeg * i - 90) * Math.PI) / 180;
+      el.style.transform = `translate(${(Math.cos(rad) * radius).toFixed(1)}px, ${(Math.sin(rad) * radius).toFixed(1)}px)`;
+    });
+  };
+
+  const syncRotation = () => {
+    dial.style.setProperty("--mcw-angle", `${angle.toFixed(2)}deg`);
+    const focusDeg = isMobileTuckedMode() ? 0 : -90;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    items.forEach((_, i) => {
+      const screenDeg = stepDeg * i - 90 + angle;
+      const dist = Math.abs(normalizeAngleDiff(screenDeg - focusDeg));
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    });
+    if (bestIdx !== activeIndex || !nodeEls[bestIdx].classList.contains("is-active")) {
+      activeIndex = bestIdx;
+      nodeEls.forEach((el, i) => el.classList.toggle("is-active", i === activeIndex));
+      const activeItem = items[activeIndex];
+      hubTitle.textContent = activeItem.label;
+      hubGo.href = activeItem.href;
+      fabThumb.src = activeItem.image;
+      fabThumb.alt = activeItem.label;
+      fabLabel.textContent = activeItem.label;
+    }
+  };
+
+  const stopInertia = () => {
+    if (inertiaRaf) {
+      cancelAnimationFrame(inertiaRaf);
+      inertiaRaf = 0;
+    }
+  };
+
+  const animateAngleTo = (targetAngle) => {
+    stopInertia();
+    const startAngle = angle;
+    const diff = targetAngle - startAngle;
+    const startTime = performance.now();
+    const duration = 260;
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      angle = startAngle + diff * eased;
+      syncRotation();
+      if (t < 1) {
+        inertiaRaf = requestAnimationFrame(step);
+      } else {
+        inertiaRaf = 0;
+      }
+    };
+    inertiaRaf = requestAnimationFrame(step);
+  };
+
+  const setOpen = (open) => {
+    stopInertia();
+    wrap.classList.toggle("is-open", open);
+    fab.setAttribute("aria-expanded", String(open));
+    dial.setAttribute("aria-hidden", String(!open));
+    if (open) {
+      layoutNodes();
+      syncRotation();
+    }
+  };
+
+  fab.addEventListener("click", () => setOpen(true));
+  closeBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOpen(false);
+  });
+  backdrop.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && wrap.classList.contains("is-open")) setOpen(false);
+  });
+
+  wrap.querySelectorAll(".mcw-spin-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const dir = Number(btn.dataset.dir) || 1;
+      animateAngleTo(angle + dir * stepDeg);
+    });
+  });
+
+  // Pointer/touch rotation physics on the wheel
+  let dragging = false;
+  let didDrag = false;
+  let lastPointerAngle = 0;
+  let totalMovedDeg = 0;
+  let lastMoveTime = 0;
+
+  const getPointerAngle = (clientX, clientY) => {
+    const rect = dial.getBoundingClientRect();
+    return (Math.atan2(clientY - (rect.top + rect.height / 2), clientX - (rect.left + rect.width / 2)) * 180) / Math.PI;
+  };
+
+  dial.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".mcw-hub")) return;
+    stopInertia();
+    dragging = true;
+    didDrag = false;
+    totalMovedDeg = 0;
+    velocity = 0;
+    dial.classList.add("is-dragging");
+    lastPointerAngle = getPointerAngle(e.clientX, e.clientY);
+    lastMoveTime = performance.now();
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const currentPointerAngle = getPointerAngle(e.clientX, e.clientY);
+    const delta = normalizeAngleDiff(currentPointerAngle - lastPointerAngle);
+    const now = performance.now();
+    const dt = Math.max(8, now - lastMoveTime);
+
+    angle += delta;
+    totalMovedDeg += Math.abs(delta);
+    if (totalMovedDeg > 5) didDrag = true;
+    velocity = (delta / dt) * 16;
+
+    lastPointerAngle = currentPointerAngle;
+    lastMoveTime = now;
+    syncRotation();
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    dial.classList.remove("is-dragging");
+    if (Math.abs(velocity) > 0.35) {
+      const coast = () => {
+        angle += velocity;
+        velocity *= 0.92;
+        syncRotation();
+        if (Math.abs(velocity) > 0.2) {
+          inertiaRaf = requestAnimationFrame(coast);
+        } else {
+          inertiaRaf = 0;
+        }
+      };
+      inertiaRaf = requestAnimationFrame(coast);
+    }
+  };
+
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  dial.addEventListener("wheel", (e) => {
+    if (!wrap.classList.contains("is-open") && !isMobileTuckedMode()) return;
+    e.preventDefault();
+    stopInertia();
+    angle += (e.deltaY > 0 ? -1 : 1) * 18;
+    syncRotation();
+  }, { passive: false });
+
+  ring.addEventListener("click", (e) => {
+    if (didDrag) {
+      e.preventDefault();
+      e.stopPropagation();
+      didDrag = false;
+    }
+  }, true);
+
+  const syncScrollMode = () => {
+    const shouldMini = window.innerWidth < 992 && window.scrollY > 500;
+    const wasMini = wrap.classList.contains("is-scrolled-mini");
+    if (shouldMini !== wasMini) {
+      wrap.classList.toggle("is-scrolled-mini", shouldMini);
+      if (!shouldMini && wrap.classList.contains("is-open")) {
+        setOpen(false);
+      } else {
+        layoutNodes();
+        syncRotation();
+      }
+    }
+  };
+
+  window.addEventListener("scroll", syncScrollMode, { passive: true });
+  window.addEventListener("resize", () => {
+    syncScrollMode();
+    if (wrap.classList.contains("is-open") || isMobileTuckedMode()) {
+      layoutNodes();
+      syncRotation();
+    }
+  });
+
+  // Gentle preview cycle while collapsed into the small launcher icon
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && items.length > 1) {
+    window.setInterval(() => {
+      if (wrap.classList.contains("is-open") || isMobileTuckedMode() || document.hidden) return;
+      previewIdx = (previewIdx + 1) % items.length;
+      const item = items[previewIdx];
+      fabThumb.src = item.image;
+      fabThumb.alt = item.label;
+      fabLabel.textContent = item.label;
+    }, 2800);
+  }
+
+  syncScrollMode();
+  layoutNodes();
+  syncRotation();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initCategoryNavigation();
+  initMobileCategoryWheel();
 });
 
 // ==========================================================================

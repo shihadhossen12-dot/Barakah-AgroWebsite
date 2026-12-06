@@ -2564,6 +2564,10 @@ textarea.form-control {
     overflow: hidden;
   }
 
+  body.has-mobile-cat-wheel .category-nav {
+    display: none !important;
+  }
+
   .category-nav-inner {
     display: flex !important;
     justify-content: flex-start !important;
@@ -2590,8 +2594,418 @@ textarea.form-control {
   }
 }
 
+/* =========================================
+   ROTATING CATEGORY WHEEL (MOBILE LEFT-TUCKED & DESKTOP RIGHT LAUNCHER)
+   ========================================= */
+.mobile-cat-wheel-wrap {
+  display: block;
+  font-family: inherit;
+}
+
+.mcw-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 25, 14, 0.44);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  z-index: 9001;
+}
+
+.mobile-cat-wheel-wrap.is-open .mcw-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Collapsed floating round launcher on right near Chat button (Desktop) */
+.mcw-fab {
+  position: fixed;
+  right: 12px;
+  top: calc(50% + 124px);
+  transform: translateY(-50%);
+  z-index: 8999;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1f8f4a 0%, #166534 55%, #0c3b20 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(12, 59, 32, 0.44), 0 0 0 4px rgba(22, 101, 52, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.mcw-fab:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.mcw-fab::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px dashed rgba(34, 197, 94, 0.7);
+  animation: mcwSpinSlow 14s linear infinite;
+  pointer-events: none;
+}
+
+.mobile-cat-wheel-wrap.is-open .mcw-fab {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.75);
+  pointer-events: none;
+}
+
+.mcw-fab-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.mcw-fab-spin-badge {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f59e0b;
+  color: #0b2e19;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.mcw-fab-label {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  max-width: 102px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #0b3d20;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
+}
+
+/* Expanded round rotating wheel on right near Chat button (Desktop) */
+.mcw-dial {
+  --mcw-size: min(440px, calc(100vh - 48px));
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  z-index: 9003;
+  width: var(--mcw-size);
+  height: var(--mcw-size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.97) 0%, rgba(236, 253, 245, 0.97) 52%, rgba(6, 78, 59, 0.97) 100%);
+  border: 2.5px solid rgba(22, 163, 74, 0.6);
+  box-shadow: 0 24px 60px rgba(4, 34, 18, 0.46), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  transform-origin: right center;
+  transform: translateY(-50%) scale(0.25);
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.mcw-dial.is-dragging {
+  cursor: grabbing;
+}
+
+.mobile-cat-wheel-wrap.is-open .mcw-dial {
+  transform: translateY(-50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mcw-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(var(--mcw-angle, 0deg));
+  will-change: transform;
+}
+
+.mcw-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 86px;
+  height: 86px;
+  margin: -43px 0 0 -43px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mcw-node-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transform: rotate(calc(-1 * var(--mcw-angle, 0deg)));
+  will-change: transform;
+  transition: transform 0.12s ease;
+}
+
+.mcw-node-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mcw-node-text {
+  max-width: 102px;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  background: rgba(6, 56, 30, 0.92);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.mcw-node.is-active .mcw-node-img {
+  transform: scale(1.18);
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.42), 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.mcw-node.is-active .mcw-node-text {
+  background: #f59e0b;
+  color: #082917;
+}
+
+/* Center Hub */
+.mcw-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 146px;
+  height: 146px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffffff 0%, #f0fdf4 100%);
+  border: 2.5px solid #16a34a;
+  box-shadow: 0 12px 28px rgba(6, 56, 30, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  z-index: 2;
+}
+
+.mcw-hub-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #064e3b;
+  line-height: 1.25;
+  max-width: 118px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+
+.mcw-hub-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #166534;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.3;
+  box-shadow: 0 3px 8px rgba(22, 101, 52, 0.3);
+}
+
+.mcw-hub-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.mcw-spin-btn,
+.mcw-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f391e;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mcw-close-btn {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+@keyframes mcwSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile: smaller round wheel tucked into the left edge at top; turns into desktop-like small launcher after 500px scroll */
+@media (max-width: 991px) {
+  .mobile-cat-wheel-wrap:not(.is-scrolled-mini) .mcw-backdrop,
+  .mobile-cat-wheel-wrap:not(.is-scrolled-mini) .mcw-fab,
+  .mobile-cat-wheel-wrap:not(.is-scrolled-mini) .mcw-close-btn {
+    display: none !important;
+  }
+
+  .mcw-dial {
+    --mcw-size: min(236px, calc(100vw - 88px));
+  }
+
+  .mobile-cat-wheel-wrap:not(.is-scrolled-mini) .mcw-dial {
+    left: calc(-0.30 * var(--mcw-size));
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%) scale(1);
+    transform-origin: left center;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 990;
+  }
+
+  .mobile-cat-wheel-wrap.is-scrolled-mini .mcw-fab {
+    right: 8px;
+    top: calc(50% + 98px);
+    width: 60px;
+    height: 60px;
+  }
+
+  .mobile-cat-wheel-wrap.is-scrolled-mini .mcw-fab-thumb {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mobile-cat-wheel-wrap.is-scrolled-mini .mcw-fab-spin-badge {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .mobile-cat-wheel-wrap.is-scrolled-mini .mcw-fab-label {
+    max-width: 80px;
+    padding: 1.5px 6px;
+    bottom: -9px;
+    font-size: 9px;
+  }
+
+  .mobile-cat-wheel-wrap.is-scrolled-mini .mcw-dial {
+    --mcw-size: min(252px, calc(100vw - 32px));
+    right: 12px;
+    left: auto;
+  }
+
+  .mcw-node {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+  }
+
+  .mcw-node-img {
+    width: 34px;
+    height: 34px;
+    border-width: 2px;
+  }
+
+  .mcw-node-text {
+    max-width: 62px;
+    padding: 1px 5px;
+    font-size: 8.5px;
+  }
+
+  .mcw-hub {
+    width: 80px;
+    height: 80px;
+    padding: 6px;
+  }
+
+  .mcw-hub-title {
+    font-size: 9.8px;
+    max-width: 68px;
+    margin-bottom: 3px;
+  }
+
+  .mcw-hub-go {
+    padding: 2px 8px;
+    font-size: 9.5px;
+  }
+
+  .mcw-hub-controls {
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .mcw-spin-btn,
+  .mcw-close-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .category-nav-inner {
+  .category-nav-inner,
+  .mcw-fab::before {
     animation: none !important;
   }
 }
