@@ -781,8 +781,8 @@ const BARAKAH_PRODUCTS = [
 },
 {
   id: 21,
-  name: " ঐতিহ্যবাহী গোল পাটালি গুড়",
-  banglaName: " ঐতিহ্যবাহী গোল পাটালি গুড় — Barakah Agro-এর নিজস্ব খেজুর বাগান থেকে সরাসরি আপনার ঘরে!",
+  name: " গোল পাটালি গুড়",
+  banglaName: " গোল পাটালি গুড়",
   category: "khejur-gur",
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
@@ -816,8 +816,8 @@ const BARAKAH_PRODUCTS = [
 },
 {
   id: 22,
-  name: "ঐতিহ্যবাহী ফয়েল পাটালি গুড় – মিষ্টি স্বাদে বাংলার ঐতিহ্য!",
-  banglaName: "ঐতিহ্যবাহী ফয়েল পাটালি গুড় – মিষ্টি স্বাদে বাংলার ঐতিহ্য!",
+  name: "ফয়েল পাটালি গুড়",
+  banglaName: "ফয়েল পাটালি গুড়",
   category: "khejur-gur",
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
@@ -855,8 +855,8 @@ const BARAKAH_PRODUCTS = [
 },
 {
   id: 23,
-  name: "দানাদার ঝোলা গুড় – মিষ্টি স্বাদে গ্রামবাংলার ঐতিহ্য!",
-  banglaName: "দানাদার ঝোলা গুড় – মিষ্টি স্বাদে গ্রামবাংলার ঐতিহ্য!",
+  name: "দানাদার ঝোলা গুড়",
+  banglaName: "দানাদার ঝোলা গুড়",
   category: "khejur-gur",
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
@@ -891,8 +891,8 @@ const BARAKAH_PRODUCTS = [
 },
 {
   id: 24,
-  name: " চকলেট গুড় – ঐতিহ্যবাহী গুড়ে চকলেটের মতো মজার স্বাদ!",
-  banglaName: " চকলেট গুড় – ঐতিহ্যবাহী গুড়ে চকলেটের মতো মজার স্বাদ!",
+  name: " চকলেট গুড়",
+  banglaName: " চকলেট গুড়",
   category: "khejur-gur",
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
@@ -4943,3 +4943,4 @@ window.renderReviewPhotosCarousel = renderServerReviewPhotos;
 window.renderDetailedReviewsList = renderServerReviewsList;
 window.handleReviewPhotoSelect = handleServerReviewPhotoSelect;
 window.handleProductReviewSubmit = handleServerReviewSubmit;
+
