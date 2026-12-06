@@ -2914,9 +2914,9 @@ textarea.form-control {
   }
 
   .mobile-cat-wheel-wrap:not(.is-scrolled-mini) .mcw-dial {
-    left: calc(-0.30 * var(--mcw-size));
+    left: calc(-0.30 * var(--mcw-size) - 5px);
     right: auto;
-    top: 50%;
+    top: 74%;
     transform: translateY(-50%) scale(1);
     transform-origin: left center;
     opacity: 1;
