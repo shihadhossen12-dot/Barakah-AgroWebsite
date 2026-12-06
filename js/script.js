@@ -72,6 +72,9 @@ const BARAKAH_PRODUCTS = [
     rating: 5,
     reviewCount: 56,
     isOffer: true,
+    badge: "stock-out",
+    inStock: false,
+    stock: 0,
     shortDescription: "ঐতিহ্যবাহী স্বাদ ও পুষ্টিতে ভরপুর স্বাস্থ্যসম্মত শুকনো পাট পাতা।",
     description: "প্রাকৃতিকভাবে সংগ্রহ ও যত্নসহকারে শুকানো শুকনো পাটপাতা এখন পাওয়া যাচ্ছে Barakah Agro-তে।গ্রামবাংলার পরিচিত পাটপাতার নিজস্ব স্বাদ ও গন্ধ ধরে রাখতে সংগ্রহ থেকে শুরু করে শুকানো ও সংরক্ষণ—প্রতিটি ধাপে Barakah Agro-এর নিজস্ব তত্ত্বাবধান নিশ্চিত করা হয়।",
     ingredients: "১০০% দেশি কচি পাট পাতা (Dried Jute Leaves)",
@@ -148,6 +151,9 @@ const BARAKAH_PRODUCTS = [
     rating: 4.8,
     reviewCount: 24,
     isOffer: true,
+    badge: "stock-out",
+    inStock: false,
+    stock: 0,
     shortDescription: "পুষ্টির আধার সাজনা পাতা স্বাস্থ্যসম্মত উপায়ে রোদে শুকিয়ে প্রস্তুত।",
     description: "সাজনা পাতা বিশ্বজুড়ে সুপারফুড হিসেবে পরিচিত। এতে দুধের চেয়ে বেশি ক্যালসিয়াম, কলার চেয়ে বেশি পটাশিয়াম এবং কমলার চেয়ে বহুগুণ ভিটামিন-সি রয়েছে। বারাকাহ এগ্রোর শুকনো সাজনা পাতা সম্পূর্ণ ধুলোবালি মুক্ত পরিচ্ছন্ন পরিবেশে রোদে শুকানো হয়। এটি চা আকারে অথবা ভাতের সাথে মিশিয়ে সহজেই গ্রহণ করা যায়।",
     ingredients: "১০০% বাছাইকৃত সাজনা পাতা (Dried Moringa Oleifera Leaves)",
@@ -801,11 +807,11 @@ const BARAKAH_PRODUCTS = [
     "গুণগত মান — প্রতিটি টুকরো গুড়ে রয়েছে প্রাকৃতিক মিষ্টতা, সুগন্ধ এবং স্বাস্থ্যকর পুষ্টিগুণ।"
   ],
   packages: [
-    { id: "kg-demo-1kg", label: "১ কেজি", price: 300 },
-    { id: "kg-demo-2kg", label: "২ কেজি", price: 600 },
-    { id: "kg-demo-3kg", label: "৩ কেজি", price: 900 },
-    { id: "kg-demo-4kg", label: "৪ কেজি", price: 1200 },
-    { id: "kg-demo-5kg", label: "৫ কেজি", price: 1500 }
+    { id: "kg-demo-1kg", label: "১ কেজি", price: 460 },
+    { id: "kg-demo-2kg", label: "২ কেজি", price: 920 },
+    { id: "kg-demo-3kg", label: "৩ কেজি", price: 1380 },
+    { id: "kg-demo-4kg", label: "৪ কেজি", price: 1840 },
+    { id: "kg-demo-5kg", label: "৫ কেজি", price: 2300 }
   ]
 },
 {
@@ -840,11 +846,11 @@ const BARAKAH_PRODUCTS = [
 
   ],
   packages: [
-    { id: "kg-demo-1kg", label: "১ কেজি", price: 320 },
-    { id: "kg-demo-2kg", label: "২ কেজি", price: 640 },
-    { id: "kg-demo-3kg", label: "৩ কেজি", price: 960 },
-    { id: "kg-demo-4kg", label: "৪ কেজি", price: 1280 },
-    { id: "kg-demo-5kg", label: "৫ কেজি", price: 1600 }
+    { id: "kg-demo-1kg", label: "১ কেজি", price: 470 },
+    { id: "kg-demo-2kg", label: "২ কেজি", price: 940 },
+    { id: "kg-demo-3kg", label: "৩ কেজি", price: 1410 },
+    { id: "kg-demo-4kg", label: "৪ কেজি", price: 1880 },
+    { id: "kg-demo-5kg", label: "৫ কেজি", price: 2350 }
   ]
 },
 {
@@ -876,11 +882,11 @@ const BARAKAH_PRODUCTS = [
     "গুণগত মান — প্রতিটি টুকরো গুড়ে রয়েছে প্রাকৃতিক মিষ্টতা, সুগন্ধ এবং স্বাস্থ্যকর পুষ্টিগুণ।",
   ],
   packages: [
-    { id: "kg-jhola-1kg", label: "১ কেজি", price: 320 },
-    { id: "kg-jhola-2kg", label: "২ কেজি", price: 640 },
-    { id: "kg-jhola-3kg", label: "৩ কেজি", price: 960 },
-    { id: "kg-jhola-4kg", label: "৪ কেজি", price: 1280 },
-    { id: "kg-jhola-5kg", label: "৫ কেজি", price: 1600 }
+    { id: "kg-jhola-1kg", label: "১ কেজি", price: 410 },
+    { id: "kg-jhola-2kg", label: "২ কেজি", price: 820 },
+    { id: "kg-jhola-3kg", label: "৩ কেজি", price: 1230 },
+    { id: "kg-jhola-4kg", label: "৪ কেজি", price: 1640 },
+    { id: "kg-jhola-5kg", label: "৫ কেজি", price: 2050 }
   ]
 },
 {
@@ -912,49 +918,14 @@ const BARAKAH_PRODUCTS = [
     "গুণগত মান — প্রতিটি টুকরো গুড়ে রয়েছে প্রাকৃতিক মিষ্টতা, সুগন্ধ এবং স্বাস্থ্যকর পুষ্টিগুণ।"
   ],
   packages: [
-    { id: "kg-demo-chockletgur-1kg", label: "১ কেজি", price: 450 },
-    { id: "kg-demo-chockletgur-2kg", label: "২ কেজি", price: 900 },
-    { id: "kg-demo-chockletgur-3kg", label: "৩ কেজি", price: 1350 },
-    { id: "kg-demo-chockletgur-4kg", label: "৪ কেজি", price: 1800 },
-    { id: "kg-demo-chockletgur-5kg", label: "৫ কেজি", price: 2250 }
-  ]
-},
-{
-  id: 25,
-  name: "বাদাম মিক্সড গুড় – মিষ্টি স্বাদে বাদামের মজাদার মিশ্রণ!",
-  banglaName: "বাদাম মিক্সড গুড় – মিষ্টি স্বাদে বাদামের মজাদার মিশ্রণ!",
-  category: "khejur-gur",
-  categoryName: "খেজুরের গুড়",
-  banglaCategory: "খেজুরের গুড়",
-  sku: "BA-KG-DEMO-05",
-  image: "images/products/badammix.jpg",
-  images: ["images/products/badammix.jpg"],
-  rating: 0,
-  reviewCount: 0,
-  isOffer: false,
-  shortDescription: "গুড়ের মিষ্টি স্বাদের সঙ্গে বাদামের মুচমুচে মজাদার স্বাদ।",
-  description: "বাদাম মিক্সড গুড় — মিষ্টি স্বাদে বাদামের মজাদার মিশ্রণ! এই পণ্যটি খেজুরের গুড়ের মিষ্টি স্বাদের সঙ্গে বাদামের মুচমুচে মজাদার স্বাদ। Barakah Agro-এর নিজস্ব খেজুর বাগান থেকে সতর্কভাবে সংগ্রহ করা খেজুরের রস দিয়ে তৈরি এই বাদাম মিক্সড গুড়। প্রতিটি টুকরো গুড়ে রয়েছে প্রাকৃতিক মিষ্টতা, সুগন্ধ এবং স্বাস্থ্যকর পুষ্টিগুণ। পিঠা-পায়েসসহ নানা মজার খাবারে এটি ব্যবহার করে উপভোগ করুন গ্রামবাংলার ঐতিহ্যবাহী স্বাদ।",
-  ingredients: "খেজুরের গুড়",
-  benefits: [
-    "যেভাবে খেতে পারেন:",
-    "পিঠা, পায়েস বা অন্যান্য মিষ্টি পদে ব্যবহার করতে পারেন।",
-    "চা, দুধ বা অন্যান্য পানীয়ের সঙ্গে মিশিয়ে খেতে পারেন।",
-    "সতেজতা ও সুগন্ধ বজায় রাখতে ফয়েল মোড়কে সংরক্ষণ করুন।",
-    "ঐতিহ্যবাহী স্বাদ — গ্রামবাংলার খাঁটি স্বাদের ঐতিহ্য।",
-    "প্রাকৃতিক মিষ্টতা — কোনো কৃত্রিম রঙ বা ফ্লেভার নেই।",
-    "উচ্চ পুষ্টিগুণ — প্রাকৃতিকভাবে পাকা খেজুরের রস থেকে তৈরি।",
-    "স্বাস্থ্যসম্মত — প্রাকৃতিকভাবে পাকা ও সতর্কভাবে সংগ্রহ করা, যা স্বাস্থ্যকর খাদ্যাভ্যাসে সহায়ক।",
-    "পরিবেশবান্ধব — প্রাকৃতিকভাবে সংগ্রহ করা, যা পরিবেশের প্রতি যত্নশীল।",
-    "গুণগত মান — প্রতিটি টুকরো গুড়ে রয়েছে প্রাকৃতিক মিষ্টতা, সুগন্ধ এবং স্বাস্থ্যকর পুষ্টিগুণ।"
-  ],
-  packages: [
-    { id: "kg-badammix-1kg", label: "১ কেজি", price: 450 },
-    { id: "kg-badammix-2kg", label: "২ কেজি", price: 900 },
-    { id: "kg-badammix-3kg", label: "৩ কেজি", price: 1350 },
-    { id: "kg-badammix-4kg", label: "৪ কেজি", price: 1800 },
-    { id: "kg-badammix-5kg", label: "৫ কেজি", price: 2250 }
+    { id: "kg-demo-chockletgur-1kg", label: "১ কেজি", price: 580 },
+    { id: "kg-demo-chockletgur-2kg", label: "২ কেজি", price: 1160 },
+    { id: "kg-demo-chockletgur-3kg", label: "৩ কেজি", price: 1740 },
+    { id: "kg-demo-chockletgur-4kg", label: "৪ কেজি", price: 2320 },
+    { id: "kg-demo-chockletgur-5kg", label: "৫ কেজি", price: 2900 }
   ]
 }
+
 
 
 
@@ -963,11 +934,10 @@ const BARAKAH_PRODUCTS = [
 ];
 
 const gurComboVariants = [
-  { id: "gol-patali", name: "গোল পাটালি গুড়", image: "images/products/golpatali.jpg", pricePerKg: 300 },
-  { id: "foil-patali", name: "ফয়েল পাটালি গুড়", image: "images/products/golpatali.jpg", pricePerKg: 320 },
-  { id: "jhola", name: "দানাদার ঝোলা গুড়", image: "images/products/jholagur.jpg", pricePerKg: 320 },
-  { id: "chocolate", name: "চকলেট গুড়", image: "images/products/chockletgur.jpg", pricePerKg: 450 },
-  { id: "badam-mix", name: "বাদাম মিক্সড গুড়", image: "images/products/badammix.jpg", pricePerKg: 450 }
+  { id: "gol-patali", name: "গোল পাটালি গুড়", image: "images/products/golpatali.jpg", pricePerKg: 460 },
+  { id: "foil-patali", name: "ফয়েল পাটালি গুড়", image: "images/products/golpatali.jpg", pricePerKg: 470 },
+  { id: "jhola", name: "দানাদার ঝোলা গুড়", image: "images/products/jholagur.jpg", pricePerKg: 410 },
+  { id: "chocolate", name: "চকলেট গুড়", image: "images/products/chockletgur.jpg", pricePerKg: 580 }
 ];
 const gurComboWeights = [
   { kg: 1, label: "১ কেজি" },
@@ -992,7 +962,7 @@ const gurComboProduct = {
   isOffer: true,
   badge: "৫ কেজিতে ফ্রি ডেলিভারি",
   shortDescription: "পছন্দের খেজুরের গুড় বেছে নিয়ে ১ কেজি থেকে অর্ডার করুন।",
-  description: "গোল পাটালি, ফয়েল পাটালি, দানাদার ঝোলা, চকলেট অথবা বাদাম মিক্সড গুড় থেকে পছন্দের ধরনটি বেছে নিন। ১ কেজি থেকে অর্ডার করা যাবে। কম্বোর মোট ৫ কেজি বা তার বেশি অর্ডারে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।",
+  description: "গোল পাটালি, ফয়েল পাটালি, দানাদার ঝোলা অথবা চকলেট গুড় থেকে পছন্দের ধরনটি বেছে নিন। ১ কেজি থেকে অর্ডার করা যাবে। কম্বোর মোট ৫ কেজি বা তার বেশি অর্ডারে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।",
   ingredients: "নির্বাচিত খেজুরের গুড়",
   benefits: [
     "৫ ধরনের খেজুরের গুড় থেকে পছন্দমতো বেছে নিন।",
@@ -2688,7 +2658,7 @@ function renderHomeHeroSlider() {
       btnSecLink: "products.html?category=mustard-oil"
     },
     {
-      image: "images/sajna-leaf.jpg",
+      image: "images/products/golpatali.jpg",
       badge: "🍃 স্বাস্থ্যসম্মত পরিবেশে রোদে শুকানো সুপারফুড",
       title: "প্রাকৃতিক শুকনো পাট পাতা ও সাজনা পাতা",
       desc: "ধুলোবালিমুক্ত পরিচ্ছন্ন পরিবেশে যত্নসহকারে শুকানো। প্রচুর প্রাকৃতিক ফাইবার, ক্যালসিয়াম ও ভিটামিন সমৃদ্ধ পুষ্টির সহজ সমাধান।",

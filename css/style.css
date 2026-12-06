@@ -3467,6 +3467,7 @@ textarea.form-control {
   z-index: 3;
   max-width: 660px;
   color: #ffffff;
+  display: none;
 }
 
 .hero-slide-badge {
@@ -8024,5 +8025,101 @@ background: linear-gradient(90deg in oklch, oklch(19.69% 0.0441 259.45) 0.0%, ok
 
   .details-pkg-chips--combo .chip-price {
     font-size: 0.78rem;
+  }
+}
+
+/* Compact home hero with a reserved gur-combo banner slot */
+.hero-slider-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(260px, 0.85fr);
+  gap: 14px;
+  align-items: stretch;
+  padding: 14px clamp(16px, 3vw, 44px);
+  background: #f4f7f1;
+}
+
+.hero-slider {
+  min-width: 0;
+  min-height: 800px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.hero-slide {
+  min-height: 800px;
+  padding: 0 !important;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-slide-overlay {
+  background: rgba(10, 35, 20, 0.08);
+}
+
+.hero-combo-banner {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 812px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 14px;
+}
+
+.hero-combo-banner-item {
+  min-height: 400px;
+  overflow: hidden;
+  border-radius: 14px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 8px 24px rgba(66, 43, 14, 0.16);
+}
+
+.hero-combo-banner-gol {
+  background-image: url("../images/products/golpatali.jpg");
+}
+
+.hero-combo-banner-jhola {
+  background-image: url("../images/products/jholagur.jpg");
+}
+
+@media (max-width: 760px) {
+  .hero-slider-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .hero-combo-banner {
+    display: none;
+  }
+
+  .hero-slider,
+  .hero-slide {
+    min-height: 270px !important;
+  }
+
+  .hero-combo-banner {
+    min-height: 0;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-combo-banner-item {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-slider,
+  .hero-slide {
+    min-height: 220px !important;
+  }
+
+  .hero-combo-banner {
+    min-height: 0;
+  }
+
+  .hero-combo-banner-item {
+    min-height: 140px;
   }
 }
