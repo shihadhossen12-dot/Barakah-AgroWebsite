@@ -259,11 +259,14 @@ function apiPlugin(): Plugin {
         // --------------------------------------------------------------------
         if (url === '/api/coupons/validate' && req.method === 'POST') {
           const body = await readBody();
+          const code = String(body.code || '').trim().toUpperCase();
+          const couponRules: Record<string, number> = { TURAB: 5, ASHATURAB: 20, 'AMADER-BARAKAH': 50 };
           const configured = String(process.env.PRIVATE_COUPON_CODE || '').trim().toUpperCase();
           const percent = Number(process.env.PRIVATE_COUPON_PERCENT);
-          if (!configured || !Number.isFinite(percent) || percent <= 0 || percent >= 100) return json(503, { error: 'Coupon service is unavailable.' });
-          if (String(body.code || '').trim().toUpperCase() !== configured) return json(400, { error: 'Invalid coupon.' });
-          return json(200, { coupon: { type: 'percent', value: percent, minSpend: 0 } });
+          if (configured && Number.isFinite(percent) && percent > 0 && percent < 100) couponRules[configured] = percent;
+          const value = couponRules[code];
+          if (!value) return json(400, { error: 'Invalid coupon.' });
+          return json(200, { coupon: { type: 'percent', value, minSpend: 0 } });
         }
         if (url === '/api/contact-messages' && req.method === 'POST') {
           const b = await readBody();

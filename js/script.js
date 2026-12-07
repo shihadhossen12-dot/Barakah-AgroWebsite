@@ -1053,12 +1053,6 @@ function getDeliveryFee(cart, location, subtotal) {
   return location === "outside" ? SHIPPING_CONFIG.outsideDhaka : SHIPPING_CONFIG.insideDhaka;
 }
 
-// Available coupons
-const COUPONS = {
-  TURAB: { type: "percent", value: 5, minSpend: 0, label: "৫% ছাড়" },
-  ASHATURAB: { type: "percent", value: 20, minSpend: 0, label: "২০% ছাড়" },
-  "AMADER-BARAKAH": { type: "percent", value: 50, minSpend: 0, label: "৫০% ছাড়" }
-};
 
 /* ==========================================================================
    CUSTOMER REVIEWS DATABASE (Easily customize or replace photos here)
@@ -1865,23 +1859,18 @@ document.addEventListener("keydown", function (e) {
 // --------------------------------------------------------------------------
 let appliedCouponCode = null;
 let privateCouponRule = null;
-let appliedPrivateCouponCode = null;
 try {
-  const savedCouponCode = sessionStorage.getItem("barakah_coupon");
-  if (savedCouponCode && COUPONS[savedCouponCode]) appliedCouponCode = savedCouponCode;
-  const savedPrivateRule = sessionStorage.getItem("barakah_private_coupon_rule");
-  if (savedPrivateRule) privateCouponRule = JSON.parse(savedPrivateRule);
-  const privateCode = sessionStorage.getItem("barakah_private_coupon_code");
-  if (privateCode && privateCode === savedCouponCode && privateCouponRule?.type === "percent") {
-    appliedCouponCode = privateCode;
-    appliedPrivateCouponCode = privateCode;
+  appliedCouponCode = sessionStorage.getItem("barakah_coupon") || null;
+  const savedRule = sessionStorage.getItem("barakah_private_coupon_rule");
+  if (savedRule) privateCouponRule = JSON.parse(savedRule);
+  if (!privateCouponRule) {
+    appliedCouponCode = null;
+    sessionStorage.removeItem("barakah_coupon");
   }
 } catch (error) {}
 
 function getAppliedCouponRule() {
-  if (!appliedCouponCode) return null;
-  if (COUPONS[appliedCouponCode]) return COUPONS[appliedCouponCode];
-  return appliedCouponCode === appliedPrivateCouponCode ? privateCouponRule : null;
+  return appliedCouponCode ? privateCouponRule : null;
 }
 
 function renderCartPage() {
@@ -1998,47 +1987,26 @@ async function applyCoupon() {
   const input = document.getElementById("couponInput");
   if (!input) return;
   const code = input.value.trim().toUpperCase();
+  if (!code) return;
 
-  if (code && !COUPONS[code]) {
-    try {
-      const response = await fetch('/api/coupons/validate', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code })
-      });
-      const result = await response.json();
-      if (response.ok && result.coupon) {
-        appliedCouponCode = code;
-        appliedPrivateCouponCode = code;
-        privateCouponRule = result.coupon;
-        try {
-          sessionStorage.setItem('barakah_coupon', code);
-          sessionStorage.setItem('barakah_private_coupon_code', code);
-          sessionStorage.setItem('barakah_private_coupon_rule', JSON.stringify(privateCouponRule));
-        } catch (error) {}
-        showToast('কুপনটি সফলভাবে প্রয়োগ হয়েছে!');
-        calculateAndRenderTotals();
-        return;
-      }
-    } catch (error) {}
-  }
-
-  if (COUPONS[code]) {
-    const coupon = COUPONS[code];
-    const cart = getCart();
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-
-    if (subtotal < coupon.minSpend) {
-      showToast(`এই কুপন ব্যবহারের জন্য সর্বনিম্ন ৳ ${coupon.minSpend} টাকার অর্ডার করতে হবে`);
-      return;
-    }
-
+  try {
+    const response = await fetch('/api/coupons/validate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code })
+    });
+    const result = await response.json();
+    if (!response.ok || !result.coupon) throw new Error('Invalid coupon');
     appliedCouponCode = code;
-    appliedPrivateCouponCode = null;
-    privateCouponRule = null;
-    try { sessionStorage.setItem("barakah_coupon", code); } catch (error) {}
-    showToast(`কুপন '${code}' সফলভাবে যুক্ত হয়েছে!`);
+    privateCouponRule = result.coupon;
+    try {
+      sessionStorage.setItem('barakah_coupon', code);
+      sessionStorage.setItem('barakah_private_coupon_rule', JSON.stringify(privateCouponRule));
+    } catch (error) {}
+    input.value = '';
+    showToast('কুপনটি সফলভাবে প্রয়োগ হয়েছে!')
     calculateAndRenderTotals();
-  } else {
-    showToast("ভুল বা অকার্যকর কুপন কোড!");
+  } catch (error) {
+    input.value = '';
+    showToast("ভুল বা অকার্যকর কুপন কোড!")
   }
 }
 
@@ -2335,7 +2303,6 @@ async function handleCheckoutSubmit(e) {
     sessionStorage.removeItem("barakah_private_coupon_code");
     sessionStorage.removeItem("barakah_private_coupon_rule");
     appliedCouponCode = null;
-    appliedPrivateCouponCode = null;
     privateCouponRule = null;
     clearCart();
     updateCartCount();
@@ -2458,8 +2425,6 @@ function showOrderSuccessModal(orderId, name, phone, address, paymentMethod) {
 // 8. GLOBAL INITIALIZATION (DOM CONTENT LOADED)
 // --------------------------------------------------------------------------
 document.addEventListener("DOMContentLoaded", function () {
-  const couponInput = document.getElementById("couponInput");
-  if (couponInput && appliedCouponCode) couponInput.value = appliedCouponCode;
 
   // Update cart badge across all pages
   updateCartCount();

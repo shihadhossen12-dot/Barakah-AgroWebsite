@@ -697,14 +697,20 @@ app.get('/api/orders/track', async (req, res) => {
 });
 
 app.post('/api/coupons/validate', (req, res) => {
+  const enteredCode = String(req.body?.code || '').trim().toUpperCase();
+  const couponRules = {
+    TURAB: { type: 'percent', value: 5, minSpend: 0 },
+    ASHATURAB: { type: 'percent', value: 20, minSpend: 0 },
+    'AMADER-BARAKAH': { type: 'percent', value: 50, minSpend: 0 }
+  };
   const configuredCode = String(process.env.PRIVATE_COUPON_CODE || '').trim().toUpperCase();
   const percent = Number(process.env.PRIVATE_COUPON_PERCENT);
-  const enteredCode = String(req.body?.code || '').trim().toUpperCase();
-  if (!configuredCode || !Number.isFinite(percent) || percent <= 0 || percent >= 100) {
-    return res.status(503).json({ error: 'Coupon service is unavailable.' });
+  if (configuredCode && Number.isFinite(percent) && percent > 0 && percent < 100) {
+    couponRules[configuredCode] = { type: 'percent', value: percent, minSpend: 0 };
   }
-  if (enteredCode !== configuredCode) return res.status(400).json({ error: 'Invalid coupon.' });
-  res.json({ coupon: { type: 'percent', value: percent, minSpend: 0 } });
+  const coupon = couponRules[enteredCode];
+  if (!coupon) return res.status(400).json({ error: 'Invalid coupon.' });
+  res.json({ coupon });
 });
 
 app.post('/api/orders', optionalCustomerAuth, async (req, res) => {
