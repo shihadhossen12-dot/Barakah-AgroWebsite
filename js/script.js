@@ -1174,7 +1174,7 @@ const FEATURED_CATEGORIES = [
     name: "খেজুরের গুড়",
     enName: "Date Palm Jaggery",
     desc: "খাঁটি খেজুরের গুড়",
-    image: "images/products/golpatali.jpg",
+    image: "images/products/golpatali.jpeg",
     url: "products.html?category=khejur-gur"
   }
 ];
@@ -2585,7 +2585,7 @@ function renderHomeHeroSlider() {
       btnSecLink: "products.html?category=mustard-oil"
     },
     {
-      image: "images/products/golpatali.jpg",
+      image: "images/products/patpata.jpeg",
       badge: " স্বাস্থ্যসম্মত পরিবেশে রোদে শুকানো সুপারফুড",
       title: "প্রাকৃতিক শুকনো পাট পাতা ও সাজনা পাতা",
       desc: "ধুলোবালিমুক্ত পরিচ্ছন্ন পরিবেশে যত্নসহকারে শুকানো। প্রচুর প্রাকৃতিক ফাইবার, ক্যালসিয়াম ও ভিটামিন সমৃদ্ধ পুষ্টির সহজ সমাধান।",

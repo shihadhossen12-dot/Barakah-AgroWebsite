@@ -8494,12 +8494,12 @@ background: linear-gradient(90deg in oklch, oklch(19.69% 0.0441 259.45) 0.0%, ok
   box-shadow: 0 8px 24px rgba(66, 43, 14, 0.16);
 }
 
-.hero-combo-banner-gol {
-  background-image: url("../images/products/golpatali.jpg");
+.hero-combo-banner-combo {
+  background-image: url("../images/products/combo.jpeg");
 }
 
-.hero-combo-banner-jhola {
-  background-image: url("../images/products/jholagur.jpg");
+.hero-combo-banner-chocolate {
+  background-image: url("../images/products/chockletgur.jpg");
 }
 
 @media (max-width: 760px) {
