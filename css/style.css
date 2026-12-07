@@ -1,3 +1,5 @@
+@import url("https://fonts.maateen.me/solaiman-lipi/font.css");
+
 /* ==========================================================================
    BARAKAH AGRO - MASTER STYLESHEET (css/style.css)
    Pure CSS3 - Modern, Premium, Natural Agricultural Brand
@@ -63,7 +65,10 @@ html {
 }
 
 body {
-  font-family: "Plus Jakarta Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Previous font: "Plus Jakarta Sans", "Hind Siliguri", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; */
+  font-family: "SolaimanLipi", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
   background-color: var(--bg-body);
   color: var(--text-main);
   line-height: 1.6;
@@ -3310,7 +3315,7 @@ textarea.form-control {
   outline: none;
   padding: 8px 16px;
   border-radius: 9px;
-  font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+  font-family: "SolaimanLipi", sans-serif;
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
@@ -6059,7 +6064,7 @@ background: radial-gradient(circle at 50% 50% in oklch, oklch(87.80% 0.0441 245.
   color: var(--text-main);
   line-height: 1.3;
   margin: 0 0 6px 0;
-  font-family: 'Hind Siliguri', sans-serif;
+  font-family: "SolaimanLipi", sans-serif;
 }
 
 .details-en-name {
@@ -6413,7 +6418,7 @@ border: 1px solid rgba(0, 255, 255, 0.65);
   font-weight: 800;
   color: var(--text-main);
   margin: 0;
-  font-family: 'Hind Siliguri', sans-serif;
+  font-family: "SolaimanLipi", sans-serif;
 }
 
 .details-card-title svg {
@@ -8002,7 +8007,7 @@ body.account-3d .btn-primary:hover {
 
 .co-amount-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .co-amount-label { font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
-.co-amount-value { font-size: 1.5rem; font-weight: 800; color: var(--text-main); font-family: "Plus Jakarta Sans", "Hind Siliguri", sans-serif; }
+.co-amount-value { font-size: 1.5rem; font-weight: 800; color: var(--text-main); font-family: "SolaimanLipi", sans-serif; }
 
 .co-account-list { margin: 0; padding: 4px 18px; list-style: none; }
 .co-account-row {

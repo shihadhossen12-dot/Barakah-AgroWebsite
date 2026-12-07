@@ -98,7 +98,7 @@
   <div class="top-bar">
     <div class="container top-bar-inner">
       <div class="top-bar-left">
-        <span>🔥 বিশেষ অফার: ২,০০০ টাকার অর্ডারে সমগ্র বাংলাদেশে হোম ডেলিভারি একদম ফ্রি!</span>
+        <span> বিশেষ অফার: ২,০০০ টাকার অর্ডারে সমগ্র বাংলাদেশে হোম ডেলিভারি একদম ফ্রি!</span>
       </div>
       <div class="top-bar-right">
         <a href="tel:01786239185" class="top-bar-link">হটলাইন: 01786-239185</a>
@@ -450,7 +450,7 @@
       function fillProfile(u) {
         $("accAvatar").textContent = (u.name || "?").trim().charAt(0).toUpperCase();
         $("accName").textContent = u.name || "";
-        $("accPhoneView").textContent = "📞 " + (u.phone || "");
+        $("accPhoneView").textContent = " " + (u.phone || "");
         $("accSince").textContent = u.createdAt
           ? "সদস্য হয়েছেন: " + new Date(u.createdAt).toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" })
           : "";

@@ -428,7 +428,7 @@ app.post('/api/contact-messages', async (req, res) => {
   if (name.length < 2 || phone.length < 6 || message.length < 2) return res.status(400).json({ error: 'নাম, ফোন ও বার্তা ঠিকভাবে পূরণ করুন।' });
   try {
     const saved = await addContactMessage({ name, phone, subject, message });
-    notifyOwner(`📩 নতুন যোগাযোগ বার্তা\n👤 ${name} (${phone})\nবিষয়: ${subject || 'নেই'}\n\n${message}`);
+    notifyOwner(` নতুন যোগাযোগ বার্তা\n ${name} (${phone})\nবিষয়: ${subject || 'নেই'}\n\n${message}`);
     res.status(201).json({ ok: true, id: saved.id });
   } catch (error) { console.error('Contact message save error:', error); res.status(500).json({ error: 'বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।' }); }
 });
@@ -523,7 +523,7 @@ app.post('/api/user/chat', customerAuth, async (req, res) => {
     }
     const message = await addChatMessage(req.customer.userId, 'customer', text);
     const base = process.env.APP_URL || '';
-        notifyOwner(`💬 নতুন মেসেজ\n🆔 ${req.customer.userId}\n👤 ${req.customer.name} (${req.customer.phone})\n\n${text}\n\n↩️ এই মেসেজে Reply করে সরাসরি উত্তর দিন\n👉 ${base}/admin`);
+        notifyOwner(` নতুন মেসেজ\n ${req.customer.userId}\n ${req.customer.name} (${req.customer.phone})\n\n${text}\n\n এই মেসেজে Reply করে সরাসরি উত্তর দিন\n ${base}/admin`);
     res.status(201).json({ message });
   } catch (error) {
     console.error('Send chat error:', error);
@@ -604,19 +604,19 @@ app.post('/api/telegram/webhook', async (req, res) => {
     if (!msg || !msg.text) return;
     if (String(msg.chat?.id) !== String(process.env.TELEGRAM_CHAT_ID)) return;
 
-    const found = (msg.reply_to_message?.text || '').match(/^🆔 (USR-[A-Z0-9-]+)$/m);
+    const found = (msg.reply_to_message?.text || '').match(/^ (USR-[A-Z0-9-]+)$/m);
     if (!found) {
-      await notifyOwner('↩️ কাস্টমারকে উত্তর দিতে হলে তার মেসেজের উপর Reply চেপে লিখুন।');
+      await notifyOwner(' কাস্টমারকে উত্তর দিতে হলে তার মেসেজের উপর Reply চেপে লিখুন।');
       return;
     }
     const user = await findUserById(found[1]);
     if (!user) {
-      await notifyOwner('⚠️ এই কাস্টমারকে খুঁজে পাওয়া যায়নি।');
+      await notifyOwner(' এই কাস্টমারকে খুঁজে পাওয়া যায়নি।');
       return;
     }
     await addChatMessage(user.id, 'admin', msg.text.trim().slice(0, 1000));
     await markChatReadByAdmin(user.id);
-    await notifyOwner(`✅ ${user.name}-কে পাঠানো হয়েছে`);
+    await notifyOwner(` ${user.name}-কে পাঠানো হয়েছে`);
   } catch (error) {
     console.error('Telegram webhook error:', error);
   }
@@ -816,7 +816,7 @@ app.post('/api/orders', optionalCustomerAuth, async (req, res) => {
       .map(item => `• ${item.name}${item.packageLabel ? ` (${item.packageLabel})` : ''} × ${item.quantity}`)
       .join('\n');
     await notifyOwner(
-      `🛒 নতুন অর্ডার: ${order.id}\n` +
+      ` নতুন অর্ডার: ${order.id}\n` +
       `নাম: ${order.customer.name}\nফোন: ${order.customer.phone}\n` +
       `এলাকা: ${order.customer.district}\nঠিকানা: ${order.customer.address}\n` +
       `পণ্য:\n${itemSummary}\n` +

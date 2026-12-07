@@ -98,7 +98,7 @@ const BARAKAH_PRODUCTS = [
   {
     id: 3,
     name: "আজকের স্পেশাল — দেশি হাঁসের মাংস মাত্র ৳750/kg!",
-    banglaName: "🌿 গ্রামের স্বাদ এবার আপনার ঘরে — দেশি হাঁসের মাংস ৳750/kg",
+    banglaName: " গ্রামের স্বাদ এবার আপনার ঘরে — দেশি হাঁসের মাংস ৳750/kg",
     category: "meat",
     categoryName: "Organic Meat",
     banglaCategory: "দেশি হাঁসের মাংস",
@@ -113,7 +113,7 @@ const BARAKAH_PRODUCTS = [
     reviewCount: 31,
     isOffer: true,
     shortDescription: "দেশি হাঁসের মাংস মাত্র ৳750/kg!",
-    description: "গ্রামের চারণভূমিতে ঘাস খাওয়া দেশি হাঁসের মাংস সংগ্রহ করে প্রচলিত বিলো পদ্ধতিতে মাখন তোলা হয় এবং অল্প তাপে খাঁটি গাওয়া ঘি তৈরি করা হয়। স্বাদে ঘরোয়া, মানে খাঁটি—আজই অর্ডার করুন! 🌿❤️",
+    description: "গ্রামের চারণভূমিতে ঘাস খাওয়া দেশি হাঁসের মাংস সংগ্রহ করে প্রচলিত বিলো পদ্ধতিতে মাখন তোলা হয় এবং অল্প তাপে খাঁটি গাওয়া ঘি তৈরি করা হয়। স্বাদে ঘরোয়া, মানে খাঁটি—আজই অর্ডার করুন! ",
     ingredients: "১০০% দেশি হাঁসের মাংস",
     benefits: [
       "দেশি হাঁসের মাংসের উপকারিতা",
@@ -177,7 +177,7 @@ const BARAKAH_PRODUCTS = [
     categoryName: "Organic Milk",
     banglaCategory: "দেশি গাভীর দুধ",
     sku: "BA-ML-1000",
-    badge: "📍 শুধু জামালপুরে",
+    badge: " শুধু জামালপুরে",
     image: "images/products/milk.jpeg",
     images: [
       "images/products/milk.jpeg"
@@ -185,8 +185,8 @@ const BARAKAH_PRODUCTS = [
     rating: 4.9,
     reviewCount: 42,
     isOffer: true,
-    shortDescription: "গ্রামবাংলার খাঁটি দেশি গাভীর দুধ – ১০ কেজি  📍 শুধুমাত্র জামালপুর এলাকায় ডেলিভারি।",
-    description: "গ্রামবাংলার খাঁটি দেশি গাভীর দুধ – ১০ কেজি  বারাকাহ এগ্রো গ্রামবাংলার চারণভূমিতে ঘাস খাওয়া দেশি গাভীর খাঁটি দুধ সংগ্রহ করে সরাসরি গ্রাহকের কাছে পৌঁছে দেয়। কোনো প্রকার কেমিক্যাল বা প্রিজারভেটিভ ছাড়াই প্রতিদিনের দুধ সরবরাহ করা হয়। এতে রয়েছে প্রচুর পরিমাণে প্রোটিন, ক্যালসিয়াম, ভিটামিন এবং অন্যান্য পুষ্টিগুণ যা শরীরের জন্য অত্যন্ত উপকারী। “প্রোটিন, ক্যালসিয়াম ও প্রয়োজনীয় পুষ্টি উপাদানে সমৃদ্ধ—প্রতিদিনের সুষম খাদ্যাভ্যাসে খাঁটি দুধ হতে পারে পরিবারের পুষ্টির একটি সহজ ও সুস্বাদু অংশ।” 🥛🤍",
+    shortDescription: "গ্রামবাংলার খাঁটি দেশি গাভীর দুধ – ১০ কেজি   শুধুমাত্র জামালপুর এলাকায় ডেলিভারি।",
+    description: "গ্রামবাংলার খাঁটি দেশি গাভীর দুধ – ১০ কেজি  বারাকাহ এগ্রো গ্রামবাংলার চারণভূমিতে ঘাস খাওয়া দেশি গাভীর খাঁটি দুধ সংগ্রহ করে সরাসরি গ্রাহকের কাছে পৌঁছে দেয়। কোনো প্রকার কেমিক্যাল বা প্রিজারভেটিভ ছাড়াই প্রতিদিনের দুধ সরবরাহ করা হয়। এতে রয়েছে প্রচুর পরিমাণে প্রোটিন, ক্যালসিয়াম, ভিটামিন এবং অন্যান্য পুষ্টিগুণ যা শরীরের জন্য অত্যন্ত উপকারী। “প্রোটিন, ক্যালসিয়াম ও প্রয়োজনীয় পুষ্টি উপাদানে সমৃদ্ধ—প্রতিদিনের সুষম খাদ্যাভ্যাসে খাঁটি দুধ হতে পারে পরিবারের পুষ্টির একটি সহজ ও সুস্বাদু অংশ।” ",
     ingredients: "১০০% দেশি গাভীর দুধ (Pure Deshi Cow Milk)",
     benefits: [
       " দেশি গাভীর দুধের উপকারিতা",
@@ -340,7 +340,7 @@ const BARAKAH_PRODUCTS = [
     isOffer: true,
     badge: "stock-out",
     shortDescription: "প্রাকৃতিকভাবে পাকা, রসালো ও সুস্বাদু হিমসাগর আম—আমপ্রেমীদের অন্যতম পছন্দ। নরম শাঁস, কম আঁশ এবং মিষ্টি স্বাদের কারণে খেতে দারুণ।",
-     // ⭐ Stock system
+     //  Stock system
     inStock: false,
     stock: 0,
     description: "হিমসাগর আম বাংলাদেশের অন্যতম জনপ্রিয় আমের জাত। এর স্বতন্ত্র মিষ্টি স্বাদ, কোমল শাঁস এবং কম আঁশের কারণে এটি আমপ্রেমীদের কাছে অত্যন্ত প্রিয়। Barakah Agro-এর হিমসাগর আম প্রাকৃতিকভাবে পাকা এবং সতর্কভাবে সংগ্রহ করা হয়, যাতে এর রসালো স্বাদ ও ঘ্রাণ অক্ষুণ্ণ থাকে। প্রতিটি আম বাছাই করা হয় যাতে গ্রাহকরা সর্বোচ্চ মানের হিমসাগর আম উপভোগ করতে পারেন।",
@@ -381,7 +381,7 @@ const BARAKAH_PRODUCTS = [
     isOffer: true,
     badge: "stock-out",
     shortDescription: "প্রাকৃতিকভাবে পাকা, রসালো ও সুস্বাদু রূপালি আম—আমপ্রেমীদের অন্যতম পছন্দ। নরম শাঁস, কম আঁশ এবং মিষ্টি স্বাদের কারণে খেতে দারুণ।",
-     // ⭐ Stock system
+     //  Stock system
     inStock: false,
     stock: 0,
     description: "রসালো রূপালি আম বাংলাদেশের অন্যতম জনপ্রিয় আমের জাত। এর স্বতন্ত্র মিষ্টি স্বাদ, কোমল শাঁস এবং কম আঁশের কারণে এটি আমপ্রেমীদের কাছে অত্যন্ত প্রিয়। Barakah Agro-এর রসালো রূপালি আম প্রাকৃতিক ভাবে পাকা এবং সতর্কভাবে সংগ্রহ করা হয়, যাতে এর রসালো স্বাদ ও ঘ্রাণ অক্ষুণ্ণ থাকে। প্রতিটি আম বাছাই করা হয় যাতে গ্রাহকরা সর্বোচ্চ মানের রূপালি আম উপভোগ করতে পারেন।",
@@ -419,7 +419,7 @@ const BARAKAH_PRODUCTS = [
     isOffer: true,
     badge: "stock-out",
     shortDescription: "নিজেদের বাগানে যত্নে বেড়ে ওঠা টাটকা ও সুস্বাদু পেয়ারা এখন পাওয়া যাচ্ছে। প্রতিটি পেয়ারাতে পাবেন প্রাকৃতিক মিষ্টতা, সুগন্ধ আর টাটকা স্বাদের দারুণ সমন্বয়।",
-     // ⭐ Stock system
+     //  Stock system
     inStock: false,
     stock: 0,
     description: "ফলের স্বাদে সতেজতা আর নিজের বাগানের ফলের মধ্যে থাকে এক আলাদা অনুভূতি। আমাদের নিজস্ব বাগানে যত্নসহকারে বেড়ে ওঠা টাটকা পেয়ারা এখন আপনাদের জন্য পাওয়া যাচ্ছে। প্রতিটি পেয়ারাতে পাবেন প্রাকৃতিক মিষ্টতা, সুগন্ধ আর টাটকা স্বাদের দারুণ সমন্বয়। Barakah Agro-এর নিজস্ব তত্ত্বাবধানে প্রতিটি ধাপে পেয়ারার মান, পরিচ্ছন্নতা ও প্যাকেজিংয়ের প্রতি বিশেষ গুরুত্ব দেওয়া হয়।",
@@ -457,7 +457,7 @@ const BARAKAH_PRODUCTS = [
     isOffer: true,
     badge: "stock-out",
     shortDescription: " খাঁটি দেশি সবরি কলা — Barakah Agro-এর নিজস্ব বাগান থেকে সরাসরি আপনার ঘরে! ৫৫৳/হালি",
-     // ⭐ Stock system
+     //  Stock system
     inStock: false,
     stock: 0,
     description: " খাঁটি দেশি সবরি কলা — Barakah Agro-এর নিজস্ব বাগান থেকে সরাসরি আপনার ঘরে! প্রতিটি হালিতে পাবেন প্রাকৃতিক মিষ্টতা, সুগন্ধ আর টাটকা স্বাদের দারুণ সমন্বয়। Barakah Agro-এর নিজস্ব তত্ত্বাবধানে প্রতিটি ধাপে কলার মান, পরিচ্ছন্নতা ও প্যাকেজিংয়ের প্রতি বিশেষ গুরুত্ব দেওয়া হয়।",
@@ -1471,7 +1471,7 @@ function createProductCardHTML(product) {
         <div class="product-card-footer">
           <div class="price-box ${selectedVariant ? "gur-price-box" : ""}">
             <span class="price-current card-price">৳ ${initialPkg.price}</span>
-            ${selectedVariant ? `<span class="gur-price-delivery-label">🎁 ৫ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
+            ${selectedVariant ? `<span class="gur-price-delivery-label"> ৫ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
             ${initialPkg.oldPrice ? `<span class="price-old card-old-price">৳ ${initialPkg.oldPrice}</span>` : ""}
           </div>
           <div class="card-actions">
@@ -2384,19 +2384,19 @@ function orderViaWhatsApp() {
     itemsText += `${idx + 1}. ${item.banglaName} (${getCartItemPackageLabel(item)}) - পরিমাণ: ${item.quantity}টি - মূল্য: ৳${item.price * item.quantity}\n`;
   });
 
-  const message = `🌿 *নতুন অর্ডার - বারাকাহ এগ্রো* 🌿
+  const message = ` *নতুন অর্ডার - বারাকাহ এগ্রো* 
 ------------------------------
-👤 *গ্রাহকের নাম:* ${name}
-📞 *মোবাইল:* ${phone}
-📍 *জেলা:* ${district}
-🏠 *ঠিকানা:* ${address}
-📝 *ডেলিভারি নোট:* ${note}
+ *গ্রাহকের নাম:* ${name}
+ *মোবাইল:* ${phone}
+ *জেলা:* ${district}
+ *ঠিকানা:* ${address}
+ *ডেলিভারি নোট:* ${note}
 ------------------------------
-📦 *অর্ডারকৃত পণ্যসমূহ:*
+ *অর্ডারকৃত পণ্যসমূহ:*
 ${itemsText}------------------------------
-💵 *সাবটোটাল:* ৳${subtotal}
-🚚 *ডেলিভারি চার্জ:* ৳${deliveryFee} ${deliveryFee === 0 ? "(ফ্রি ডেলিভারি)" : ""}
-💰 *সর্বমোট প্রদেয় বিল:* ৳${total}
+ *সাবটোটাল:* ৳${subtotal}
+ *ডেলিভারি চার্জ:* ৳${deliveryFee} ${deliveryFee === 0 ? "(ফ্রি ডেলিভারি)" : ""}
+ *সর্বমোট প্রদেয় বিল:* ৳${total}
 ------------------------------
 পেমেন্ট মেথড: ${PAYMENT_METHODS[getSelectedPaymentMethod()].label}
 অনুগ্রহ করে দ্রুত অর্ডারটি কনফার্ম করুন। ধন্যবাদ!`;
@@ -2639,7 +2639,7 @@ function renderHomeHeroSlider() {
   const slidesData = [
     {
       image: "images/hero.jpg",
-      badge: "🌿 ১০০% খাঁটি ও অর্গানিক পণ্যের বিশ্বস্ত প্রতিষ্ঠান",
+      badge: " ১০০% খাঁটি ও অর্গানিক পণ্যের বিশ্বস্ত প্রতিষ্ঠান",
       title: "বিশুদ্ধ খাবার, সুস্থ জীবনের প্রতিশ্রুতি",
       desc: "খাঁটি ও মানসম্মত খাবারের নিশ্চয়তায়, যত্নসহকারে সংগ্রহ ও প্রস্তুত করা পণ্য পৌঁছে দিচ্ছি আপনার ঘরে। আপনার পরিবারের প্রতিদিনের খাবারে থাকুক প্রকৃতির স্বাদ ও বিশুদ্ধতার ছোঁয়া।",
       btnText: "View Products",
@@ -2649,7 +2649,7 @@ function renderHomeHeroSlider() {
     },
     {
       image: "images/products/sorisa5liter.png",
-      badge: "🔥 মাঘী সরিষা থেকে প্রস্তুত প্রাকৃতিক কোল্ড-প্রেসড",
+      badge: " মাঘী সরিষা থেকে প্রস্তুত প্রাকৃতিক কোল্ড-প্রেসড",
       title: "কাঠের ঘানির খাঁটি সরিষার তেল",
       desc: "প্রাচীন কাঠের ঘানিতে কোনো কৃত্রিম তাপ বা রাসায়নিক ছাড়াই কোল্ড-প্রেসড। খাবারে এনে দেয় আসল ঝাঁঝ ও প্রাকৃতিক পুষ্টিগুণ।",
       btnText: "সরিষার তেল কিনুন",
@@ -2659,7 +2659,7 @@ function renderHomeHeroSlider() {
     },
     {
       image: "images/products/golpatali.jpg",
-      badge: "🍃 স্বাস্থ্যসম্মত পরিবেশে রোদে শুকানো সুপারফুড",
+      badge: " স্বাস্থ্যসম্মত পরিবেশে রোদে শুকানো সুপারফুড",
       title: "প্রাকৃতিক শুকনো পাট পাতা ও সাজনা পাতা",
       desc: "ধুলোবালিমুক্ত পরিচ্ছন্ন পরিবেশে যত্নসহকারে শুকানো। প্রচুর প্রাকৃতিক ফাইবার, ক্যালসিয়াম ও ভিটামিন সমৃদ্ধ পুষ্টির সহজ সমাধান।",
       btnText: "পাতা ও ভেষজ দেখুন",
@@ -2669,7 +2669,7 @@ function renderHomeHeroSlider() {
     },
     {
       image: "images/products/khejur.jpeg",
-      badge: "⭐ পবিত্র মদিনার আজওয়া খেজুর ও প্রাকৃতিক মধু",
+      badge: " পবিত্র মদিনার আজওয়া খেজুর ও প্রাকৃতিক মধু",
       title: "প্রিমিয়াম আজওয়া খেজুর ও সুন্দরবনের মধু",
       desc: "উচ্চমানের বাছাইকৃত আসল আজওয়া খেজুর ও প্রাকৃতিক বুনো মধু। প্রতিদিনের সুষম খাদ্যাভ্যাস ও শরীরের শক্তিবৃদ্ধিতে অতুলনীয়।",
       btnText: "খেজুর ও সুপারফুড",
@@ -2679,7 +2679,7 @@ function renderHomeHeroSlider() {
     },
     {
       image: "images/products/murgiheader.jpeg",
-      badge: "🐔 গ্রামে পালিত খাঁটি দেশি মুরগি",
+      badge: " গ্রামে পালিত খাঁটি দেশি মুরগি",
       title: " দেশি মুরগির মাংস",
       desc: "দেশি মুরগির স্বতন্ত্র স্বাদ ও ঘ্রাণে তৈরি করুন পরিবারের পছন্দের খাবার। সতেজতা ও মান বজায় রেখে পৌঁছে দিচ্ছি আপনার ঘরে।",
       btnText: "দেশি মুরগি কিনুন",
@@ -3051,7 +3051,7 @@ function updateCustomerAccountUI() {
   });
 }
 
-// 👁️ show/hide password
+//  show/hide password
 function togglePw(btn) {
   const input = btn.parentElement.querySelector("input");
   const show = input.type === "password";
@@ -3105,7 +3105,7 @@ function openAccountModal(initialTab = "login") {
               ${user.name.charAt(0).toUpperCase()}
             </div>
             <h4 style="font-size: 1.15rem; color: #1e293b; margin: 0;">${user.name}</h4>
-            <p style="color: #64748b; font-size: 0.88rem; margin-top: 4px;">📞 ${user.phone}</p>
+            <p style="color: #64748b; font-size: 0.88rem; margin-top: 4px;"> ${user.phone}</p>
           </div>
 
           <div style="background: #f8faf8; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 20px;">
@@ -3426,7 +3426,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     adVideo.play().then(function () {
 
-      soundBtn.textContent = "🔇 Sound On";
+      soundBtn.textContent = " Sound On";
 
     }).catch(function (error) {
 
@@ -3588,7 +3588,7 @@ function initCategoryNavigation() {
         <div class="desktop-cat-promo">
           <a href="products.html" class="desktop-promo-badge" title="বিশেষ সুবিধা">
             <span class="promo-dot"></span>
-            <span class="promo-text">🚚 ২,০০০৳ অর্ডারে ফ্রি ডেলিভারি</span>
+            <span class="promo-text"> ২,০০০৳ অর্ডারে ফ্রি ডেলিভারি</span>
           </a>
         </div>
       </div>
@@ -4309,7 +4309,7 @@ function initProductDetailsPage() {
           <!-- Price Display Box -->
           <div class="details-price-wrap ${selectedVariant ? "gur-details-price-wrap" : ""}" id="detailsPriceWrap">
             <div class="details-price-current" id="detailsCurrentPrice">৳ ${initialPkg.price}</div>
-            ${selectedVariant ? `<span class="gur-price-delivery-label">🎁 ৫ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
+            ${selectedVariant ? `<span class="gur-price-delivery-label"> ৫ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
             <div class="details-price-old" id="detailsOldPrice" style="${initialPkg.oldPrice ? "" : "display:none;"}">৳ ${initialPkg.oldPrice || ""}</div>
             <div class="details-discount-chip" id="detailsDiscountChip" style="${initialPkg.oldPrice ? "" : "display:none;"}">৳${initialPkg.oldPrice ? initialPkg.oldPrice - initialPkg.price : 0} সাশ্রয়</div>
           </div>
@@ -4350,7 +4350,7 @@ function initProductDetailsPage() {
           ${String(product.id) === "2" ? `
             <section class="patpata-offer-banner" aria-label="পাটপাতার বিশেষ অফার">
               <div class="patpata-offer-heading">
-                <span class="patpata-offer-icon">🌿</span>
+                <span class="patpata-offer-icon"></span>
                 <div>
                   <span class="patpata-offer-kicker">সীমিত সময়ের বিশেষ অফার</span>
                   <h2>৳২,০০০ বা তার বেশি অর্ডারে ডেলিভারি ফ্রি</h2>
@@ -4395,28 +4395,28 @@ function initProductDetailsPage() {
           <!-- Trust Badges -->
           <div class="details-trust-grid">
             <div class="details-trust-item">
-              <span class="trust-icon">🚚</span>
+              <span class="trust-icon"></span>
               <div>
                 <strong>দ্রুত হোম ডেলিভারি</strong>
                 <p>সারাদেশে ২-৩ দিনের মধ্যে</p>
               </div>
             </div>
             <div class="details-trust-item">
-              <span class="trust-icon">💵</span>
+              <span class="trust-icon"></span>
               <div>
                 <strong>ক্যাশ অন ডেলিভারি</strong>
                 <p>পণ্য দেখে বুঝে মূল্য দিন</p>
               </div>
             </div>
             <div class="details-trust-item">
-              <span class="trust-icon">🌿</span>
+              <span class="trust-icon"></span>
               <div>
                 <strong>১০০% খাঁটি ও বিশুদ্ধ</strong>
                 <p>কেমিক্যাল ও প্রিজারভেটিভ মুক্ত</p>
               </div>
             </div>
             <div class="details-trust-item">
-              <span class="trust-icon">🛡️</span>
+              <span class="trust-icon"></span>
               <div>
                 <strong>সন্তুষ্টি গ্যারান্টি</strong>
                 <p>সহজ রিটার্ন পলিসি</p>
@@ -4475,7 +4475,7 @@ function initProductDetailsPage() {
           <!-- 7. REVIEW PHOTO CAROUSEL / GALLERY -->
           <div class="review-photos-carousel-wrapper">
             <div class="review-photos-header">
-              <h4>📸 সম্মানিত গ্রাহকদের পাঠানো বাস্তব ডেলিভারি ছবি</h4>
+              <h4> সম্মানিত গ্রাহকদের পাঠানো বাস্তব ডেলিভারি ছবি</h4>
               <span style="font-size: 0.82rem; color: #64748b;">(বড় করে দেখতে ছবিতে ক্লিক করুন)</span>
             </div>
             <div class="review-photos-carousel-track" id="reviewPhotosCarouselTrack">
@@ -4491,7 +4491,7 @@ function initProductDetailsPage() {
           <!-- 8. WRITE A REVIEW FORM -->
           <div class="write-review-container">
             <div class="write-review-header">
-              <h3>✍️ আপনার মূল্যবান রিভিউ ও ছবি যুক্ত করুন</h3>
+              <h3> আপনার মূল্যবান রিভিউ ও ছবি যুক্ত করুন</h3>
               <p>আপনার সৎ অভিজ্ঞতা ও মতামত অন্য গ্রাহকদের আসল ও খাঁটি পণ্য নির্বাচনে দারুণ সহায়তা করবে।</p>
             </div>
 
@@ -4623,7 +4623,7 @@ function renderReviewPhotosCarousel(reviews, product) {
     <div class="review-photo-card" onclick="openImageLightbox('${p.url}', '${p.caption} — ${p.product}')" title="বড় করে দেখতে ক্লিক করুন">
       <div class="review-photo-thumb-wrap">
         <img src="${p.url}" alt="${p.caption}" class="review-photo-img" loading="lazy">
-        <span class="review-photo-zoom-icon">🔍</span>
+        <span class="review-photo-zoom-icon"></span>
       </div>
       <div class="review-photo-meta">
         <span class="review-photo-caption">${p.caption}</span>
@@ -5082,7 +5082,7 @@ function renderServerReviewPhotos(reviews, product) {
     <div class="review-photo-card" data-src="${escapeHtml(p.url)}" data-caption="${escapeHtml(p.caption)}" onclick="openImageLightbox(this.dataset.src, this.dataset.caption)" title="বড় করে দেখতে ক্লিক করুন">
       <div class="review-photo-thumb-wrap">
         <img src="${escapeHtml(p.url)}" alt="${escapeHtml(p.caption)}" class="review-photo-img" loading="lazy">
-        <span class="review-photo-zoom-icon">🔍</span>
+        <span class="review-photo-zoom-icon"></span>
       </div>
       <div class="review-photo-meta">
         <span class="review-photo-caption">${escapeHtml(p.caption)}</span>

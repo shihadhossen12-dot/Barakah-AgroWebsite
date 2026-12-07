@@ -26,7 +26,7 @@
 .bc-panel { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 9001; width: min(420px, calc(100vw - 24px)); height: min(640px, calc(100vh - 32px)); background: #fff; border-radius: 22px; box-shadow: 0 25px 70px rgba(0,0,0,.35); display: flex; flex-direction: column; overflow: hidden; animation: bcIn .25s ease-out; }
 .bc-panel.bc-login { height: auto; }
 .bc-head { background: linear-gradient(135deg, #1f8f4a, #166534 60%, #0f391e); color: #fff; padding: 18px; display: flex; align-items: center; gap: 12px; }
-.bc-head::before { content: '🌿'; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.bc-head::before { content: ''; flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; }
 .bc-head > div { flex: 1; min-width: 0; }
 .bc-head b { font-size: 17px; }
 .bc-head small { display: block; margin-top: 3px; font-size: 13px; opacity: .92; }
@@ -67,7 +67,7 @@
   document.head.appendChild(style);
 
   var html =
-        '<button type="button" id="bcFab" class="bc-fab" hidden><span class="bc-fab-ico">💬</span><span>চ্যাট<br>করুন</span><span id="bcBadge" class="bc-badge" hidden></span></button>' +
+        '<button type="button" id="bcFab" class="bc-fab" hidden><span class="bc-fab-ico"></span><span>চ্যাট<br>করুন</span><span id="bcBadge" class="bc-badge" hidden></span></button>' +
     '<div id="bcPanel" class="bc-panel" hidden>' +
       '<div class="bc-head">' +
         '<div><b>বারাকাহ এগ্রো সাপোর্ট</b><small>মেসেজ লিখুন, আমরা উত্তর দেব</small></div>' +
@@ -89,7 +89,7 @@
         '<button type="button" id="bcLoginClose" class="bc-x" aria-label="বন্ধ করুন">×</button>' +
       '</div>' +
       '<div class="bc-loginbody">' +
-        '<div class="bc-loginicon">💬</div>' +
+        '<div class="bc-loginicon"></div>' +
         '<p>আমাদের সাথে চ্যাট করতে আগে <b>লগইন</b> করুন। নতুন হলে এক মিনিটেই অ্যাকাউন্ট খুলে নিতে পারবেন।</p>' +
         '<a href="account.html" class="bc-loginbtn">লগইন / অ্যাকাউন্ট খুলুন</a>' +
       '</div>' +

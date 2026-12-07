@@ -658,7 +658,7 @@
       function payCell(o) {
         const p = payInfo(o);
         if (p.cod)
-          return '<span style="background:#fef3c7;color:#92400e;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700">💵 COD</span><div class="muted">ডেলিভারিতে টাকা নেবেন</div>';
+          return '<span style="background:#fef3c7;color:#92400e;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700"> COD</span><div class="muted">ডেলিভারিতে টাকা নেবেন</div>';
         return (
           '<span style="background:#dcfce7;color:#166534;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700">' +
           esc(p.method) +
@@ -674,7 +674,7 @@
         return (
           '<div class="info" style="margin-bottom:14px"><h3>Payment</h3>' +
           (p.cod
-            ? '<p><b>💵 Cash on Delivery</b></p><p class="muted">ডেলিভারির সময় সংগ্রহ করুন: ' +
+            ? '<p><b> Cash on Delivery</b></p><p class="muted">ডেলিভারির সময় সংগ্রহ করুন: ' +
               money(o.total) +
               "</p>"
             : "<p><b>" +
@@ -736,7 +736,7 @@
         return d;
       }
       async function dashboard() {
-        app.innerHTML = `<div class="app"><aside class="sidebar"><div class="side-brand"><img class="side-brand-logo" src="../images/logo.png" alt="Barakah Agro logo"><span class="side-brand-name">&#127807; Barakah Agro</span><small>Store Administration</small></div><div class="nav-title">Management</div><button class="nav-item active" onclick="dashboard()">📦 Orders</button><button class="nav-item" onclick="showProducts()">🛍️ Products</button></aside><main class="main"><div class="header"><div><h1>Orders</h1><p>Manage customer orders and delivery status.</p></div><div class="actions"><button class="btn secondary" onclick="enableNotifications()">🔔 Enable alerts</button><button class="btn secondary" onclick="openReviews()"> Reviews</button><button class="btn secondary" onclick="openContactMessages()">✉️ Messages <span id="contactBadge" class="badge" style="display:none"></span></button><button class="btn secondary" onclick="openChat()">💬 Chat <span id="chatBadge" class="badge" style="display:none"></span></button><button class="btn secondary" onclick="dashboard()">↻ Refresh</button><button class="btn dark" onclick="logout()">Logout</button></div></div><div id="stats" class="stats"></div><section class="panel"><div class="toolbar"><input id="search" class="search" placeholder="Search order ID, customer, phone or district..." oninput="filterRows()"><span id="count" class="count"></span></div><div id="orders" class="table-wrap"><div class="empty">Loading orders...</div></div></section></main></div>`;
+        app.innerHTML = `<div class="app"><aside class="sidebar"><div class="side-brand"><img class="side-brand-logo" src="../images/logo.png" alt="Barakah Agro logo"><span class="side-brand-name">&#127807; Barakah Agro</span><small>Store Administration</small></div><div class="nav-title">Management</div><button class="nav-item active" onclick="dashboard()"> Orders</button><button class="nav-item" onclick="showProducts()"> Products</button></aside><main class="main"><div class="header"><div><h1>Orders</h1><p>Manage customer orders and delivery status.</p></div><div class="actions"><button class="btn secondary" onclick="enableNotifications()"> Enable alerts</button><button class="btn secondary" onclick="openReviews()"> Reviews</button><button class="btn secondary" onclick="openContactMessages()"> Messages <span id="contactBadge" class="badge" style="display:none"></span></button><button class="btn secondary" onclick="openChat()"> Chat <span id="chatBadge" class="badge" style="display:none"></span></button><button class="btn secondary" onclick="dashboard()">↻ Refresh</button><button class="btn dark" onclick="logout()">Logout</button></div></div><div id="stats" class="stats"></div><section class="panel"><div class="toolbar"><input id="search" class="search" placeholder="Search order ID, customer, phone or district..." oninput="filterRows()"><span id="count" class="count"></span></div><div id="orders" class="table-wrap"><div class="empty">Loading orders...</div></div></section></main></div>`;
         try {
           const d = await api("/api/admin/orders");
           window.orders = d.orders || [];
@@ -798,7 +798,7 @@
         const o = window.orders.find((x) => x.id === id);
         if (!o) return;
         document.getElementById("overlay").innerHTML =
-          `<div class="modal"><div class="modal-head"><div><h2>Order ${esc(o.id)}</h2><div class="muted">${new Date(o.createdAt).toLocaleString("en-BD")}</div></div><button class="close" onclick="closeModal()">×</button></div><div class="modal-body"><div class="grid2"><div class="info"><h3>Customer</h3><p><b>${esc(o.customer?.name)}</b></p><p>📞 ${esc(o.customer?.phone)}</p><p>📍 ${esc(o.customer?.district || "")}${o.customer?.upazila ? ", " + esc(o.customer.upazila) : ""}</p><p>${esc(o.customer?.address)}</p></div><div class="info"><h3>Order status</h3><select class="status" style="width:100%" onchange="changeStatusFromModal('${esc(o.id)}',this.value)">${["pending", "processing", "confirmed", "shipped", "delivered", "cancelled"].map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>${o.note ? `<div class="note">📝 ${esc(o.note)}</div>` : ""}</div></div>${payBox(o)}<div class="items-list">${(o.items || []).map((i) => `<div class="item"><div><b>${esc(i.name)}</b><div class="muted">${esc(i.packageLabel || "")} × ${i.quantity}</div></div><b>${money(i.price * i.quantity)}</b></div>`).join("")}</div><div class="summary"><div class="sum"><span>Subtotal</span><span>${money(o.subtotal)}</span></div><div class="sum"><span>Discount</span><span>- ${money(o.discount)}</span></div><div class="sum"><span>Delivery</span><span>${money(o.deliveryFee)}</span></div><div class="sum final"><span>Total</span><span>${money(o.total)}</span></div></div></div></div>`;
+          `<div class="modal"><div class="modal-head"><div><h2>Order ${esc(o.id)}</h2><div class="muted">${new Date(o.createdAt).toLocaleString("en-BD")}</div></div><button class="close" onclick="closeModal()">×</button></div><div class="modal-body"><div class="grid2"><div class="info"><h3>Customer</h3><p><b>${esc(o.customer?.name)}</b></p><p> ${esc(o.customer?.phone)}</p><p> ${esc(o.customer?.district || "")}${o.customer?.upazila ? ", " + esc(o.customer.upazila) : ""}</p><p>${esc(o.customer?.address)}</p></div><div class="info"><h3>Order status</h3><select class="status" style="width:100%" onchange="changeStatusFromModal('${esc(o.id)}',this.value)">${["pending", "processing", "confirmed", "shipped", "delivered", "cancelled"].map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>${o.note ? `<div class="note"> ${esc(o.note)}</div>` : ""}</div></div>${payBox(o)}<div class="items-list">${(o.items || []).map((i) => `<div class="item"><div><b>${esc(i.name)}</b><div class="muted">${esc(i.packageLabel || "")} × ${i.quantity}</div></div><b>${money(i.price * i.quantity)}</b></div>`).join("")}</div><div class="summary"><div class="sum"><span>Subtotal</span><span>${money(o.subtotal)}</span></div><div class="sum"><span>Discount</span><span>- ${money(o.discount)}</span></div><div class="sum"><span>Delivery</span><span>${money(o.deliveryFee)}</span></div><div class="sum final"><span>Total</span><span>${money(o.total)}</span></div></div></div></div>`;
         document.getElementById("overlay").style.display = "flex";
       }
       function closeModal() {
@@ -866,7 +866,7 @@
         const ov = document.getElementById("overlay");
         ov.style.display = "flex";
         ov.innerHTML =
-          '<div class="modal"><div class="modal-head"><div><h2>⭐ Customer Reviews</h2><div class="muted">খারাপ বা স্প্যাম রিভিউ এখান থেকে মুছে ফেলতে পারবেন।</div></div><button class="close" onclick="closeModal()">×</button></div><div class="modal-body" id="reviewsBody"><div class="empty">Loading...</div></div></div>';
+          '<div class="modal"><div class="modal-head"><div><h2> Customer Reviews</h2><div class="muted">খারাপ বা স্প্যাম রিভিউ এখান থেকে মুছে ফেলতে পারবেন।</div></div><button class="close" onclick="closeModal()">×</button></div><div class="modal-body" id="reviewsBody"><div class="empty">Loading...</div></div></div>';
         try {
           const d = await api("/api/admin/reviews");
           window.reviewsList = d.reviews || [];
@@ -949,7 +949,7 @@
       function openChat() {
         chatUser = null;
         document.getElementById("overlay").innerHTML =
-          `<div class="modal chatmodal"><div class="modal-head"><h2>💬 Customer Chat</h2><button class="close" onclick="closeChat()">×</button></div><div class="chatbox"><div id="chatList" class="chatlist"></div><div class="chatmain"><div id="chatHead" class="chathead">বাম পাশ থেকে একজন কাস্টমার বাছুন</div><div id="chatMsgs" class="chatmsgs"></div><div class="chatsend"><input id="chatInput" placeholder="উত্তর লিখুন..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div></div></div></div>`;
+          `<div class="modal chatmodal"><div class="modal-head"><h2> Customer Chat</h2><button class="close" onclick="closeChat()">×</button></div><div class="chatbox"><div id="chatList" class="chatlist"></div><div class="chatmain"><div id="chatHead" class="chathead">বাম পাশ থেকে একজন কাস্টমার বাছুন</div><div id="chatMsgs" class="chatmsgs"></div><div class="chatsend"><input id="chatInput" placeholder="উত্তর লিখুন..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div></div></div></div>`;
         document.getElementById("overlay").style.display = "flex";
         renderChatList();
         refreshChatBadge();
@@ -1052,7 +1052,7 @@
             body: JSON.stringify({ phone, newPassword }),
           });
           alert(
-            "✅ পাসওয়ার্ড রিসেট হয়েছে। গ্রাহককে নতুন পাসওয়ার্ডটি জানিয়ে দিন।",
+            " পাসওয়ার্ড রিসেট হয়েছে। গ্রাহককে নতুন পাসওয়ার্ডটি জানিয়ে দিন।",
           );
         } catch (e) {
           alert(e.message);
@@ -1064,7 +1064,7 @@
           const b = document.createElement("button");
           b.id = "pwResetBtn";
           b.className = "btn secondary";
-          b.textContent = "🔑 Password Reset";
+          b.textContent = " Password Reset";
           b.onclick = resetCustomerPassword;
           a.prepend(b);
         }
