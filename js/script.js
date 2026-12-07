@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    BARAKAH AGRO - MASTER JAVASCRIPT (js/script.js)
    Pure Vanilla JS - Beginner Friendly, Fully Documented
    ========================================================================== */
@@ -95,46 +95,7 @@ const BARAKAH_PRODUCTS = [
       { id: "pp-1k", label: "1 kg", price: 650 }
     ]
   },
-  {
-    id: 3,
-    name: "আজকের স্পেশাল — দেশি হাঁসের মাংস মাত্র ৳750/kg!",
-    banglaName: " গ্রামের স্বাদ এবার আপনার ঘরে — দেশি হাঁসের মাংস ৳750/kg",
-    category: "meat",
-    categoryName: "Organic Meat",
-    banglaCategory: "দেশি হাঁসের মাংস",
-    sku: "BA-GH-0500",
-    image: "images/products/has.jpeg",
-    images: [
-    "images/products/has3.jpeg",
-    "images/products/has.jpeg",
-    "images/products/has2.jpeg"
-    ],
-    rating: 5.0,
-    reviewCount: 31,
-    isOffer: true,
-    shortDescription: "দেশি হাঁসের মাংস মাত্র ৳750/kg!",
-    description: "গ্রামের চারণভূমিতে ঘাস খাওয়া দেশি হাঁসের মাংস সংগ্রহ করে প্রচলিত বিলো পদ্ধতিতে মাখন তোলা হয় এবং অল্প তাপে খাঁটি গাওয়া ঘি তৈরি করা হয়। স্বাদে ঘরোয়া, মানে খাঁটি—আজই অর্ডার করুন! ",
-    ingredients: "১০০% দেশি হাঁসের মাংস",
-    benefits: [
-      "দেশি হাঁসের মাংসের উপকারিতা",
-      "উচ্চমানের প্রোটিনের উৎস — শরীরের পেশি ও কোষ গঠনে সহায়তা করে।",
-      "ভিটামিন ও খনিজ সমৃদ্ধ — শরীরের রোগ প্রতিরোধ ক্ষমতা বৃদ্ধি করে।",
-      "ওমেগা-৩ ফ্যাটি অ্যাসিড সমৃদ্ধ — হৃদরোগ প্রতিরোধে সহায়ক।",
-      "ভিটামিন B-সমৃদ্ধ — শরীরের স্বাভাবিক শক্তি উৎপাদন ও বিপাকে ভূমিকা রাখে।",
-      "শরীরের ওজন নিয়ন্ত্রণে সহায়ক — হালকা ও সহজপাচ্য প্রোটিন সরবরাহ করে।",
-      "জিঙ্ক ও সেলেনিয়াম থাকে — শরীরের স্বাভাবিক রোগপ্রতিরোধ ক্ষমতার কাজে গুরুত্বপূর্ণ।",
-      "শরীরের হাড় ও দাঁতের স্বাস্থ্য ভালো রাখে — ক্যালসিয়াম ও ফসফরাস সমৃদ্ধ।",
-      "স্বাদে অনন্য — দেশি হাঁসের মাংসের নিজস্ব গন্ধ ও স্বাদ খাবারে আলাদা মজাদার অনুভূতি দেয়।"
-
-    ],
-    packages: [
-      { id: "hs-1k", label: "1 kg", price: 750, oldPrice: 800 },
-      { id: "hs-2k", label: "2 kg", price: 1500, oldPrice: 1400},
-      { id: "hs-3k", label: "3 kg", price: 2250, oldPrice: 2400},
-      { id: "hs-4k", label: "4 kg", price: 3000, oldPrice: 3600},
-      { id: "hs-5k", label: "5 kg", price: 3750, oldPrice: 4500,}
-    ]
-  },
+  
   {
     id: 4,
     name: "Sun-Dried Sajna Leaves",
@@ -787,8 +748,8 @@ const BARAKAH_PRODUCTS = [
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
   sku: "BA-KG-DEMO",
-  image: "images/products/golpatali.jpg",
-  images: ["images/products/golpatali.jpg"],
+  image: "images/products/golpatali.jpeg",
+  images: ["images/products/golpatali.jpeg"],
   rating: 0,
   reviewCount: 0,
   isOffer: false,
@@ -822,8 +783,8 @@ const BARAKAH_PRODUCTS = [
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
   sku: "BA-KG-DEMO-02",
-  image: "images/products/golpatali.jpg",
-  images: ["images/products/golpatali.jpg"],
+  image: "images/products/foel.jpeg",
+  images: ["images/products/foel.jpeg"],
   rating: 0,
   reviewCount: 0,
   isOffer: false,
@@ -861,8 +822,8 @@ const BARAKAH_PRODUCTS = [
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
   sku: "BA-KG-DEMO-03",
-  image: "images/products/jholagur.jpg",
-  images: ["images/products/jholagur.jpg"],
+  image: "images/products/jholagur.jpeg",
+  images: ["images/products/jholagur.jpeg"],
   rating: 0,
   reviewCount: 0,
   isOffer: false,
@@ -934,9 +895,10 @@ const BARAKAH_PRODUCTS = [
 ];
 
 const gurComboVariants = [
-  { id: "gol-patali", name: "গোল পাটালি গুড়", image: "images/products/golpatali.jpg", pricePerKg: 460 },
-  { id: "foil-patali", name: "ফয়েল পাটালি গুড়", image: "images/products/golpatali.jpg", pricePerKg: 470 },
-  { id: "jhola", name: "দানাদার ঝোলা গুড়", image: "images/products/jholagur.jpg", pricePerKg: 410 },
+
+  { id: "gol-patali", name: "গোল পাটালি গুড়", image: "images/products/golpatali.jpeg", pricePerKg: 460 },
+  { id: "foil-patali", name: "ফয়েল পাটালি গুড়", image: "images/products/foel.jpeg", pricePerKg: 470 },
+  { id: "jhola", name: "দানাদার ঝোলা গুড়", image: "images/products/jholagur.jpeg", pricePerKg: 410 },
   { id: "chocolate", name: "চকলেট গুড়", image: "images/products/chockletgur.jpg", pricePerKg: 580 }
 ];
 const gurComboWeights = [
@@ -954,8 +916,8 @@ const gurComboProduct = {
   categoryName: "খেজুরের গুড়",
   banglaCategory: "খেজুরের গুড়",
   sku: "BA-KG-COMBO",
-  image: gurComboVariants[0].image,
-  images: gurComboVariants.map((variant) => variant.image),
+  image: "images/products/combo.jpeg",
+  images: ["images/products/combo.jpeg", ...new Set(gurComboVariants.map((variant) => variant.image))],
   variants: gurComboVariants,
   rating: 0,
   reviewCount: 0,
@@ -1439,7 +1401,7 @@ function createProductCardHTML(product) {
       </div>
 
       <div class="product-image-box" onclick="window.location.href='product-details.html?id=${product.id}'" title="${product.banglaName} বিস্তারিত দেখুন">
-        <img src="${selectedVariant ? selectedVariant.image : product.image}" alt="${selectedVariant ? selectedVariant.name : product.banglaName}" class="product-img" loading="lazy">
+        <img src="${product.image}" alt="${product.banglaName}" class="product-img" loading="lazy">
       </div>
 
       <div class="product-content">
@@ -4162,9 +4124,7 @@ function initProductDetailsPage() {
   }
 
   const selectedVariant = product.variants?.[0] || null;
-  const images = selectedVariant
-    ? [selectedVariant.image]
-    : ((product.images && product.images.length > 0) ? product.images : [product.image]);
+  const images = (product.images && product.images.length > 0) ? product.images : [product.image];
   const initialPackages = selectedVariant ? getPackagesForVariant(product, selectedVariant.id) : product.packages;
   const initialPkg = initialPackages[0];
 
