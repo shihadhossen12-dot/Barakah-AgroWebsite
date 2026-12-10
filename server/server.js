@@ -745,7 +745,7 @@ app.post('/api/orders', optionalCustomerAuth, async (req, res) => {
   const bengaliDigits = '০১২৩৪৫৬৭৮৯';
   const comboWeight = cleanItems.filter(item => item.id === '26').reduce((total, item) => {
     const latinLabel = item.packageLabel.replace(/[০-৯]/g, digit => String(bengaliDigits.indexOf(digit)));
-    const match = /^([1-5])\s*(?:কেজি|kg)$/i.exec(latinLabel);
+    const match = /^([3])\s*(?:কেজি|kg)/i.exec(latinLabel);
     return total + (match ? Number(match[1]) * item.quantity : 0);
   }, 0);
   if (comboWeight > 0 && comboWeight < 3) {
@@ -775,7 +775,7 @@ app.post('/api/orders', optionalCustomerAuth, async (req, res) => {
   const orderDiscount = coupon
     ? (coupon.type === 'percent' ? Math.round(orderSubtotal * coupon.value / 100) : coupon.value)
     : 0;
-  const orderDeliveryFee = comboWeight >= 5 || orderSubtotal >= 2000
+  const orderDeliveryFee = comboWeight >= 3 || orderSubtotal >= 2000
     ? 0
     : (deliveryLocation === 'outside' ? 130 : 80);
   const orderTotal = Math.max(0, orderSubtotal - orderDiscount + orderDeliveryFee);

@@ -895,18 +895,9 @@ const BARAKAH_PRODUCTS = [
 ];
 
 const gurComboVariants = [
-
-  { id: "gol-patali", name: "গোল পাটালি গুড়", image: "images/products/golpatali.jpeg", pricePerKg: 460 },
-  { id: "foil-patali", name: "ফয়েল পাটালি গুড়", image: "images/products/foel.jpeg", pricePerKg: 470 },
-  { id: "jhola", name: "দানাদার ঝোলা গুড়", image: "images/products/jholagur.jpeg", pricePerKg: 410 },
-  { id: "chocolate", name: "চকলেট গুড়", image: "images/products/chockletgur.jpg", pricePerKg: 580 }
-];
-const gurComboWeights = [
-  { kg: 1, label: "১ কেজি" },
-  { kg: 2, label: "২ কেজি" },
-  { kg: 3, label: "৩ কেজি" },
-  { kg: 4, label: "৪ কেজি" },
-  { kg: 5, label: "৫ কেজি" }
+  { id: "gol-patali", name: "গোল / ফয়েল পাটালি গুড়", image: "images/products/golpatali.jpeg" },
+  { id: "jhola", name: "দানাদার ঝোলা গুড়", image: "images/products/jholagur.jpeg" },
+  { id: "chocolate", name: "চকলেট গুড়", image: "images/products/chockletgur.jpg" }
 ];
 const gurComboProduct = {
   id: 26,
@@ -918,30 +909,30 @@ const gurComboProduct = {
   sku: "BA-KG-COMBO",
   image: "images/products/combo.jpeg",
   images: ["images/products/combo.jpeg", ...new Set(gurComboVariants.map((variant) => variant.image))],
-  variants: gurComboVariants,
   rating: 0,
   reviewCount: 0,
   isOffer: true,
-  badge: "৫ কেজিতে ফ্রি ডেলিভারি",
-  shortDescription: "পছন্দের খেজুরের গুড় বেছে নিয়ে ১ কেজি থেকে অর্ডার করুন।",
-  description: "গোল পাটালি, ফয়েল পাটালি, দানাদার ঝোলা অথবা চকলেট গুড় থেকে পছন্দের ধরনটি বেছে নিন। ১ কেজি থেকে অর্ডার করা যাবে। কম্বোর মোট ৫ কেজি বা তার বেশি অর্ডারে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।",
+  badge: "ফ্রি ডেলিভারি",
+  shortDescription: "তিন রকমের খেজুরের গুড়ের ৩ কেজির বিশেষ কম্বো—মাত্র ১,৩৫০ টাকা।",
+  description: "এক প্যাকেজে থাকছে গোল / ফয়েল পাটালি গুড় ১ কেজি, দানাদার ঝোলা গুড় ১ কেজি এবং চকলেট গুড় ১ কেজি। আলাদা কিনলে মূল্য ১,৪৫০ টাকা হলেও কম্বো প্যাকেজে ১০০ টাকা সাশ্রয়। ৩ কেজি বা তার বেশি খেজুরের গুড় অর্ডারে সারা বাংলাদেশে ডেলিভারি ফ্রি।",
   ingredients: "নির্বাচিত খেজুরের গুড়",
   benefits: [
-    "৫ ধরনের খেজুরের গুড় থেকে পছন্দমতো বেছে নিন।",
-    "১ কেজি থেকে অর্ডার করা যাবে।",
-    "কম্বোর মোট ৫ কেজি বা তার বেশি হলে ডেলিভারি চার্জ ফ্রি।"
+    "গোল / ফয়েল পাটালি গুড় ১ কেজি",
+    "দানাদার ঝোলা গুড় ১ কেজি",
+    "চকলেট গুড় ১ কেজি",
+    "কম্বো মূল্যে ১০০ টাকা সাশ্রয়",
+    "৩ কেজি বা তার বেশি হলে ফ্রি ডেলিভারি"
   ],
-  packages: gurComboVariants.flatMap((variant) =>
-    gurComboWeights.map((weight) => ({
-      id: `gur-combo-${variant.id}-${weight.kg}kg`,
-      label: weight.label,
-      price: variant.pricePerKg * weight.kg,
-      variantId: variant.id,
-      variantName: variant.name,
-      image: variant.image,
-      weightKg: weight.kg
-    }))
-  )
+  packages: [
+    {
+      id: "gur-combo-3kg",
+      label: "৩ কেজি কম্বো",
+      price: 1350,
+      oldPrice: 1450,
+      discount: "১০০ টাকা সাশ্রয়",
+      weightKg: 3
+    }
+  ]
 };
 BARAKAH_PRODUCTS.push(gurComboProduct);
 
@@ -994,7 +985,7 @@ function getComboWeightKg(cart) {
     if (String(item.productId) !== "26") return total;
     const bengaliDigits = "০১২৩৪৫৬৭৮৯";
     const latinLabel = String(item.packageLabel || "").replace(/[০-৯]/g, digit => String(bengaliDigits.indexOf(digit)));
-    const labelMatch = /^([1-5])\s*(?:কেজি|kg)$/i.exec(latinLabel);
+    const labelMatch = /^([3])\s*(?:কেজি|kg)/i.exec(latinLabel);
     const weightKg = Number(item.weightKg) || (labelMatch ? Number(labelMatch[1]) : 0);
     return total + weightKg * Number(item.quantity || 0);
   }, 0);
@@ -1010,7 +1001,7 @@ function validateComboMinimumOrder(cart = getCart()) {
 }
 
 function getDeliveryFee(cart, location, subtotal) {
-  if (getComboWeightKg(cart) >= 5) return 0;
+  if (getComboWeightKg(cart) >= 3) return 0;
   if (subtotal >= SHIPPING_CONFIG.freeThreshold) return 0;
   return location === "outside" ? SHIPPING_CONFIG.outsideDhaka : SHIPPING_CONFIG.insideDhaka;
 }
@@ -1354,7 +1345,7 @@ function createPackageChipsHTML(product, packages) {
       data-price="${pkg.price}"
       data-old-price="${pkg.oldPrice || ""}"
       data-label="${pkg.label}">
-      ${pkg.label}${pkg.weightKg === 5 && String(product.id) === "26" ? " · ফ্রি ডেলিভারি" : ""}
+      ${pkg.label}${String(product.id) === "26" ? " · ফ্রি ডেলিভারি" : ""}
     </button>
   `).join("");
 }
@@ -1416,18 +1407,27 @@ function createProductCardHTML(product) {
 
         <h3 class="product-title" onclick="window.location.href='product-details.html?id=${product.id}'">${product.banglaName}</h3>
         <p class="product-short-desc">${product.shortDescription}</p>
+        ${String(product.id) === "26" ? `
+          <div class="gur-order-guide">
+            <strong>এই ৩ কেজির কম্বোতে থাকবে:</strong><br>
+            • গোল / ফয়েল পাটালি গুড় — ১ কেজি<br>
+            • দানাদার ঝোলা গুড় — ১ কেজি<br>
+            • চকলেট গুড় — ১ কেজি
+          </div>
+          <div class="gur-order-guide">৩ কেজি বা তার বেশি খেজুরের গুড় অর্ডার করলেই পাবেন সারা বাংলাদেশে ফ্রি ডেলিভারি।</div>
+        ` : ""}
 
         <div class="product-package-select">
           ${variantsHTML}
           <span class="package-label">${selectedVariant ? "২. ওজন বেছে নিন" : "সাইজ / প্যাকেজ:"}</span>
           <div class="package-options">${packagesHTML}</div>
         </div>
-        ${selectedVariant ? `<div class="gur-order-guide">৩. কার্টে যোগ করুন। কম্বোর মোট ওজন ৫ কেজি বা বেশি হলেই ডেলিভারি ফ্রি—একাধিক প্যাক মিলিয়েও হবে।</div>` : ""}
+        ${selectedVariant ? `<div class="gur-order-guide">৩. কার্টে যোগ করুন। ৩ কেজি বা তার বেশি খেজুরের গুড় অর্ডারে ডেলিভারি ফ্রি।</div>` : ""}
 
         <div class="product-card-footer">
           <div class="price-box ${selectedVariant ? "gur-price-box" : ""}">
             <span class="price-current card-price">৳ ${initialPkg.price}</span>
-            ${selectedVariant ? `<span class="gur-price-delivery-label"> ৫ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
+            ${selectedVariant ? `<span class="gur-price-delivery-label"> ৩ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
             ${initialPkg.oldPrice ? `<span class="price-old card-old-price">৳ ${initialPkg.oldPrice}</span>` : ""}
           </div>
           <div class="card-actions">
@@ -4234,7 +4234,7 @@ function initProductDetailsPage() {
           <!-- Price Display Box -->
           <div class="details-price-wrap ${selectedVariant ? "gur-details-price-wrap" : ""}" id="detailsPriceWrap">
             <div class="details-price-current" id="detailsCurrentPrice">৳ ${initialPkg.price}</div>
-            ${selectedVariant ? `<span class="gur-price-delivery-label"> ৫ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
+            ${selectedVariant ? `<span class="gur-price-delivery-label"> ৩ কেজি+ হলে ফ্রি ডেলিভারি</span>` : ""}
             <div class="details-price-old" id="detailsOldPrice" style="${initialPkg.oldPrice ? "" : "display:none;"}">৳ ${initialPkg.oldPrice || ""}</div>
             <div class="details-discount-chip" id="detailsDiscountChip" style="${initialPkg.oldPrice ? "" : "display:none;"}">৳${initialPkg.oldPrice ? initialPkg.oldPrice - initialPkg.price : 0} সাশ্রয়</div>
           </div>
@@ -4242,12 +4242,22 @@ function initProductDetailsPage() {
           <!-- Short Description -->
           <p class="details-short-desc">${product.shortDescription}</p>
 
+          ${String(product.id) === "26" ? `
+          <div class="gur-order-guide">
+            <strong>এই ৩ কেজির কম্বোতে থাকছে:</strong><br>
+            • গোল / ফয়েল পাটালি গুড় — ১ কেজি<br>
+            • দানাদার ঝোলা গুড় — ১ কেজি<br>
+            • চকলেট গুড় — ১ কেজি
+          </div>
+          <div class="gur-order-guide">৩ কেজি বা তার বেশি খেজুরের গুড় অর্ডার করলেই পাবেন সারা বাংলাদেশে ফ্রি ডেলিভারি।</div>
+          ` : ""}
+
           ${selectedVariant ? `
           <div class="details-variant-selector">
             <label>১. গুড়ের ধরন বেছে নিন</label>
             ${createGurVariantOptionsHTML(product, selectedVariant.id, "details")}
           </div>
-          <div class="gur-order-guide">সর্বনিম্ন ৩ কেজি অর্ডার করতে হবে । কম্বোর সব প্যাক মিলিয়ে মোট ওজন ৫ কেজি বা বেশি হলেই ডেলিভারি চার্জ ফ্রি হবে।</div>
+          <div class="gur-order-guide">এই কম্বোতে ৩ কেজি আছে। ৩ কেজি বা তার বেশি খেজুরের গুড় অর্ডারে ডেলিভারি চার্জ ফ্রি।</div>
           ` : ""}
 
           <!-- Package / Size Selector -->
@@ -4264,7 +4274,7 @@ function initProductDetailsPage() {
                   data-old-price="${pkg.oldPrice || ""}"
                   data-label="${pkg.label}"
                   onclick="handleDetailsPkgSelect('${pkg.id}')">
-                  <span class="chip-label">${pkg.label}${pkg.weightKg === 5 && String(product.id) === "26" ? " · ফ্রি ডেলিভারি" : ""}</span>
+                  <span class="chip-label">${pkg.label}${String(product.id) === "26" ? " · ফ্রি ডেলিভারি" : ""}</span>
                   <span class="chip-price">৳ ${pkg.price}</span>
                 </button>
               `).join("")}

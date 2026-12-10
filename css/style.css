@@ -8510,7 +8510,10 @@ background: linear-gradient(90deg in oklch, oklch(19.69% 0.0441 259.45) 0.0%, ok
   }
 
   .hero-combo-banner {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    min-height: 0;
   }
 
   .hero-slider,
@@ -8518,13 +8521,9 @@ background: linear-gradient(90deg in oklch, oklch(19.69% 0.0441 259.45) 0.0%, ok
     min-height: 270px !important;
   }
 
-  .hero-combo-banner {
-    min-height: 0;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
-
   .hero-combo-banner-item {
-    min-height: 180px;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
   }
 }
 
@@ -8534,11 +8533,7 @@ background: linear-gradient(90deg in oklch, oklch(19.69% 0.0441 259.45) 0.0%, ok
     min-height: 220px !important;
   }
 
-  .hero-combo-banner {
-    min-height: 0;
-  }
-
   .hero-combo-banner-item {
-    min-height: 140px;
+    min-height: 0;
   }
 }
